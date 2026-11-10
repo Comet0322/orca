@@ -68,7 +68,7 @@ function openAesGcm(payload: string, key: Buffer): string {
   if (iv.length !== 12 || authTag.length !== 16) {
     throw new Error('Invalid credential')
   }
-  const cipher = createDecipheriv('aes-256-gcm', key, iv)
+  const cipher = createDecipheriv('aes-256-gcm', key, iv, { authTagLength: 16 })
   cipher.setAuthTag(authTag)
   return Buffer.concat([
     cipher.update(Buffer.from(ciphertext, 'base64url')),
@@ -103,9 +103,10 @@ function decryptCredentialValue(
     return openAesGcm(parts[2], key)
   }
   if (value.startsWith('enc:v1:')) {
-    const secret =
-      host.env.ZCODE_CREDENTIAL_SECRET?.trim() ||
-      `zcode-credential-fallback:${host.platform}:${host.home}:${host.username}`
+    const secret = host.env.ZCODE_CREDENTIAL_SECRET?.trim()
+    if (!secret) {
+      throw new Error('ZCODE_CREDENTIAL_SECRET is required to read enc:v1 credentials')
+    }
     return openAesGcm(value.slice(7), sha256(secret))
   }
   if (value.startsWith('enc:')) {
