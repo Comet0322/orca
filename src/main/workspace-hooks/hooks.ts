@@ -22,6 +22,7 @@ import {
   forceTerminateProcessTree,
   signalProcessTree
 } from '@orca/process-host/process-tree-termination'
+import { shellCommandInvocation } from '../shell-command-invocation'
 import { createOutputSink } from '@orca/process-host/bounded-output-sink'
 import { decodeWindowsShellOutput } from '../windows/windows-shell-output-decoding'
 
@@ -265,9 +266,10 @@ export function runHook(
         // exec ignores detached; spawn creates the process group needed for tree termination.
         let child: ReturnType<typeof spawn>
         try {
-          child = spawn(hookCommand.command, {
+          const invocation = shellCommandInvocation(hookCommand.command, shell)
+          child = spawn(invocation.file, invocation.args, {
             cwd,
-            shell,
+            windowsVerbatimArguments: invocation.windowsVerbatimArguments,
             // Unattended hooks must suppress interactive Git prompts while retaining cached auth (#7652).
             env: promptGuardShellEnv(shellHookEnv),
             stdio: ['ignore', 'pipe', 'pipe'],
