@@ -93,7 +93,7 @@ export async function getLinuxEncryptionKey(
   const v10Key = pbkdf2Sync('peanuts', PBKDF2_SALT, 1, PBKDF2_KEY_LENGTH, 'sha1')
   const appNames = typeof applications === 'string' ? [applications] : applications
 
-  let keyringPassword = ''
+  let keyringPassword: string | null = null
   let keyringFailure: LinuxCookieKeyFailure = 'key-unavailable'
   const secretToolLookups: string[][] = [
     ['lookup', 'service', keychainService, 'account', keychainAccount],

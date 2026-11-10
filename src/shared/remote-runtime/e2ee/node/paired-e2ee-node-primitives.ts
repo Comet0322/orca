@@ -110,5 +110,5 @@ export const NODE_PAIRED_E2EE_PRIMITIVES: PairedE2EEPrimitives = {
   openLegacyBinary: decryptBytes,
   sealAes256Gcm: sealNodeAes256Gcm,
   openAes256Gcm: openNodeAes256Gcm,
-  deriveV2KeySchedule: deriveMobileE2EEV2KeySchedule
+  deriveV2Schedule: deriveMobileE2EEV2KeySchedule
 }

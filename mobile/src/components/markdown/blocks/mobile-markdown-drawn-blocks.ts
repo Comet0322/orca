@@ -46,7 +46,7 @@ function sameContext(a: MarkdownBlockContext, b: MarkdownBlockContext): boolean 
     a.onOpenFile === b.onOpenFile &&
     a.onOpenItem === b.onOpenItem &&
     a.onOpenLink === b.onOpenLink &&
-    a.filePathsLinkedInTree === b.filePathsLinkedInTree &&
+    a.filePathsLinkedToTree === b.filePathsLinkedToTree &&
     a.rowLongPress === b.rowLongPress &&
     a.renderImage === b.renderImage &&
     a.renderVisual === b.renderVisual &&

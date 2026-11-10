@@ -108,7 +108,7 @@ export class PairedE2EEV2ClientSession {
       this.precomputedSharedSecret ??
       this.primitives.deriveSharedKey(this.clientSecretKey, this.pinnedDesktopPublicKey)
     this.precomputedSharedSecret = null
-    this.schedule = this.primitives.deriveV2KeySchedule({
+    this.schedule = this.primitives.deriveV2Schedule({
       sharedSecret,
       transcript: encodeMobileE2EEV2Transcript(handshake),
       clientNonce: handshake.clientNonce,

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { RendererStatusPublication } from '../../shared/agent-status/renderer-status-publication'
 import { BrowserWindow, ipcMain } from 'electron'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
@@ -25,6 +26,9 @@ import { ensureBundledMobileWebBundleCheckedAsync } from '../runtime/rpc/methods
 import { warmGitBashAvailabilityWithin } from '../pty/shell-startup/git-bash'
 import { MACHINE_NAME_PUBLISH_WAIT_MS } from '../runtime/hosts/platform-probe/runtime-machine-name'
 import { WindowAgentSenderDeltaEncoder } from '../../shared/orchestration/mailbox/agent-sender-publication-delta'
+
+// Why: in-process callers need a non-empty caller credential; per-launch random avoids a fixed literal.
+const DESKTOP_IPC_AUTH = randomUUID()
 
 export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
@@ -146,7 +150,7 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       return dispatcher.dispatch(
         {
           id: 'desktop-ipc',
-          authToken: 'desktop-ipc',
+          authToken: DESKTOP_IPC_AUTH,
           // The renderer ships with this main process, so it always speaks the current contract.
           orchestrationContractVersion: ORCHESTRATION_CONTRACT_VERSION,
           method: args.method,
@@ -189,7 +193,7 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       void dispatcher.dispatchStreamingObjects(
         {
           id: args.subscriptionId,
-          authToken: 'desktop-ipc',
+          authToken: DESKTOP_IPC_AUTH,
           method: args.method,
           params: args.params
         },

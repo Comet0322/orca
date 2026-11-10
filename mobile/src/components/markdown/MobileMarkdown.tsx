@@ -144,7 +144,7 @@ function MobileMarkdownContent({
     onOpenFile,
     onOpenItem: links?.openItem ?? undefined,
     onOpenLink,
-    filePathsLinkedInTree: fileLinkExists !== undefined,
+    filePathsLinkedToTree: fileLinkExists !== undefined,
     tone,
     styles,
     colors,
