@@ -24,7 +24,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
-#include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -139,48 +138,53 @@ static int parse_ms(const char *text, unsigned max, unsigned *out) {
     return 0;
 }
 
+// POSIX leaves declaring the process environment to the application.
+extern char **environ;
+
 // Fallback search path when PATH is unset, matching the C library default.
 static const char DEFAULT_SEARCH_PATH[] = "/usr/bin:/bin";
 
-static int is_executable_file(const char *path) {
-    struct stat info;
-    return stat(path, &info) == 0 && S_ISREG(info.st_mode) && access(path, X_OK) == 0;
-}
-
-// Resolves the CLI to an absolute executable path without a shell. A name with a slash must
-// already be absolute; a bare name is looked up only in absolute PATH entries, so an empty or
-// relative entry can never resolve it against the working directory. Sets errno on failure.
-static int resolve_command(const char *name, char *resolved, size_t capacity) {
+// Replaces this process with the CLI, or returns with errno set. argv and the environment pass
+// through verbatim and are never interpreted by a shell, and a file without a binary format fails
+// with ENOEXEC instead of being handed to /bin/sh. A name with a slash must be absolute; a bare
+// name is tried only in absolute PATH entries, so an empty or relative entry can never resolve it
+// against the working directory. Each candidate is tested by the exec itself, so no separate
+// permission probe can go stale before it runs.
+static void exec_command(char *argv[]) {
+    const char *name = argv[0];
     size_t name_length = strlen(name);
-    if (name_length == 0 || name_length >= capacity) {
+    if (name_length == 0 || name_length >= PATH_MAX) {
         errno = name_length == 0 ? ENOENT : ENAMETOOLONG;
-        return -1;
+        return;
     }
     if (strchr(name, '/') != NULL) {
         if (name[0] != '/') {
             errno = EINVAL;
-            return -1;
+            return;
         }
-        memcpy(resolved, name, name_length + 1);
-        return 0;
+        execve(name, argv, environ);
+        return;
     }
     const char *search = getenv("PATH");
     if (search == NULL) {
         search = DEFAULT_SEARCH_PATH;
     }
+    char candidate[PATH_MAX];
     int found_denied = 0;
     for (const char *entry = search; *entry != '\0';) {
         const char *separator = strchr(entry, ':');
         size_t entry_length = separator != NULL ? (size_t)(separator - entry) : strlen(entry);
-        if (entry_length > 0 && entry[0] == '/' && entry_length + 1 + name_length < capacity) {
-            int length = snprintf(resolved, capacity, "%.*s/%s", (int)entry_length, entry, name);
-            if (length > 0 && (size_t)length < capacity) {
-                errno = 0;
-                if (is_executable_file(resolved)) {
-                    return 0;
-                }
+        if (entry_length > 0 && entry[0] == '/' && entry_length + 1 + name_length < PATH_MAX) {
+            int length =
+                snprintf(candidate, sizeof candidate, "%.*s/%s", (int)entry_length, entry, name);
+            if (length > 0 && (size_t)length < sizeof candidate) {
+                execve(candidate, argv, environ);
+                // Keep searching past a missing or unusable entry; any other failure is final.
                 if (errno == EACCES) {
                     found_denied = 1;
+                } else if (errno != ENOENT && errno != ENOTDIR && errno != ELOOP &&
+                           errno != ENAMETOOLONG) {
+                    return;
                 }
             }
         }
@@ -190,17 +194,6 @@ static int resolve_command(const char *name, char *resolved, size_t capacity) {
         entry = separator + 1;
     }
     errno = found_denied ? EACCES : ENOENT;
-    return -1;
-}
-
-// Replaces this process with the CLI: argv is passed through verbatim and never interpreted
-// by a shell, and execv does not fall back to /bin/sh for a file without a binary format.
-static void exec_command(char *argv[]) {
-    char resolved[PATH_MAX];
-    if (resolve_command(argv[0], resolved, sizeof resolved) != 0) {
-        return;
-    }
-    execv(resolved, argv);
 }
 
 static int set_cloexec(int fd, int enabled) {
