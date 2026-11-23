@@ -26,6 +26,16 @@ static int fail(const char *step, const char *code, int status) {
 #include <windows.h>
 #include <string.h>
 #include <wchar.h>
+#include <strsafe.h>
+
+/* The longest extended-length path Windows accepts, terminator included. */
+enum { NAME_CAPACITY = 32768 };
+
+/* Writes main followed by suffix into out; fails instead of truncating when it does not fit. */
+static int join_name(wchar_t *out, size_t capacity, const wchar_t *main, const wchar_t *suffix) {
+  return SUCCEEDED(StringCchCopyW(out, capacity, main)) &&
+         SUCCEEDED(StringCchCatW(out, capacity, suffix));
+}
 
 static int fail_windows(const char *step, DWORD error, int status) {
   switch (error) {
@@ -65,8 +75,8 @@ static int read_command(unsigned long long *wal) {
 
 /* A companion may be absent; a WAL must match the size the caller absorbed. */
 static int companion_ok(const wchar_t *main, const wchar_t *suffix, long long size) {
-  wchar_t name[32768];
-  if (swprintf(name, 32768, L"%ls%ls", main, suffix) < 0) return 0;
+  wchar_t name[NAME_CAPACITY];
+  if (!join_name(name, NAME_CAPACITY, main, suffix)) return 0;
   WIN32_FILE_ATTRIBUTE_DATA data;
   if (!GetFileAttributesExW(name, GetFileExInfoStandard, &data)) {
     return GetLastError() == ERROR_FILE_NOT_FOUND || GetLastError() == ERROR_PATH_NOT_FOUND;
@@ -123,8 +133,8 @@ int wmain(int argc, wchar_t **argv) {
   }
   /* A rollback journal of any size means an interrupted transaction: keep everything. */
   {
-    wchar_t rollback[32768];
-    if (swprintf(rollback, 32768, L"%ls-journal", argv[1]) < 0 ||
+    wchar_t rollback[NAME_CAPACITY];
+    if (!join_name(rollback, NAME_CAPACITY, argv[1], L"-journal") ||
         GetFileAttributesW(rollback) != INVALID_FILE_ATTRIBUTES ||
         GetLastError() != ERROR_FILE_NOT_FOUND ||
         !companion_ok(argv[1], L"-wal", (long long)wal) || !companion_ok(argv[1], L"-shm", -1)) {
