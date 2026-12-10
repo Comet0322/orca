@@ -32,7 +32,9 @@ afterEach(() => {
 function captureWindowsRunner(exitCode: number): { path?: string; text: string } {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   const runner: { path?: string; text: string } = { text: '' }
-  spawnMock.mockImplementation((command: string) => {
+  spawnMock.mockImplementation((_file: string, args: string[]) => {
+    // cmd.exe receives the whole command line, outer quotes included, after /d /s /c.
+    const command = args[3].slice(1, -1)
     runner.path = /^"(.+\.cmd)"$/.exec(command)?.[1]
     runner.text = runner.path ? readFileSync(runner.path, 'utf-8') : ''
     const child = Object.assign(new EventEmitter(), {
