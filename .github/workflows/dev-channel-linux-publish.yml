@@ -2,6 +2,11 @@ name: Dev Channel Linux Publish
 
 on:
   workflow_call:
+    secrets:
+      HOURLY_RELEASE_APP_ID:
+        required: false
+      HOURLY_RELEASE_APP_PRIVATE_KEY:
+        required: false
     inputs:
       wait_for_mac_job:
         description: Prefetch artifacts, then wait for this run's macOS job to succeed

@@ -1,4 +1,3 @@
-import { spawn, type SpawnOptions } from 'node:child_process'
 import { spawnProcess } from '@orca/process-host'
 import type { ProcessSpec } from '@orca/process-host/process-spec'
 import {
@@ -66,13 +65,16 @@ import {
   shouldRedactSupervisedStdout,
   type ServeSpawnChild
 } from './serve/startup/serve-pairing-redaction'
+import { shellCommandInvocation } from '../../shared/shell/launch/shell-command-invocation'
+import { spawnDetached } from './detached-app-spawn'
 
 const STARTUP_ABORT_MS = 30_000
 
 export function launchOrcaApp(): void {
   const overrideCommand = process.env.ORCA_OPEN_COMMAND
   if (typeof overrideCommand === 'string' && overrideCommand.trim().length > 0) {
-    spawnDetached(overrideCommand, [], { shell: true })
+    const { file, args, windowsVerbatimArguments } = shellCommandInvocation(overrideCommand)
+    spawnDetached(file, args, { windowsVerbatimArguments })
     return
   }
 
@@ -85,10 +87,7 @@ export function launchOrcaApp(): void {
       appLaunchEnv(),
       userDataPath
     )
-    spawnDetached(overrideExecutable, pinned.args, {
-      ...getExecutableSpawnOptions(overrideExecutable),
-      env: pinned.env
-    })
+    spawnDetached(overrideExecutable, pinned.args, { env: pinned.env })
     return
   }
 
@@ -132,17 +131,6 @@ export function getMacOpenArgs(appBundlePath: string, userDataPath: string): str
     `--user-data-dir=${userDataPath}`,
     BACKGROUND_OPEN_ARG
   ]
-}
-
-function spawnDetached(command: string, args: string[], options: SpawnOptions): void {
-  const child = spawn(command, args, {
-    detached: true,
-    stdio: 'ignore',
-    ...options
-  })
-  // Handle asynchronous spawn errors; openOrca reports startup failure via its timeout.
-  child.once('error', () => {})
-  child.unref()
 }
 
 export function serveOrcaApp(args: ServeOrcaAppArgs = {}): Promise<number> {
@@ -323,8 +311,4 @@ function spawnElectronServe(
     }
     throw error
   })
-}
-
-function getExecutableSpawnOptions(executable: string): Pick<SpawnOptions, 'shell'> {
-  return process.platform === 'win32' && /\.(?:cmd|bat)$/i.test(executable) ? { shell: true } : {}
 }

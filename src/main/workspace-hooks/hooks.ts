@@ -22,7 +22,7 @@ import {
   forceTerminateProcessTree,
   signalProcessTree
 } from '@orca/process-host/process-tree-termination'
-import { shellCommandInvocation } from '../shell-command-invocation'
+import { shellCommandInvocation } from '../../shared/shell/launch/shell-command-invocation'
 import { createOutputSink } from '@orca/process-host/bounded-output-sink'
 import { decodeWindowsShellOutput } from '../windows/windows-shell-output-decoding'
 

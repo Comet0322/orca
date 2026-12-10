@@ -5,6 +5,11 @@ name: Dev Channel Linux Build
 on:
   # Duplicate inputs because workflow_call lacks choice UI; validate its free-string channels with the allowlist.
   workflow_call:
+    secrets:
+      HOURLY_RELEASE_APP_ID:
+        required: false
+      HOURLY_RELEASE_APP_PRIVATE_KEY:
+        required: false
     inputs:
       channel:
         description: Dev channel whose release this build uploads into

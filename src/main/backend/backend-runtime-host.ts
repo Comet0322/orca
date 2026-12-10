@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { BackendPortRpc } from '../../shared/backend/backend-port-rpc'
 import {
   BACKEND_PUBLIC_USAGE_METHOD,
@@ -43,6 +44,9 @@ import { prepareDesktopBackendSecrets } from './desktop-backend-secret-store'
 import type { BackendServiceCleanup } from './service-composition'
 import { configureBackendWslHostsGate, createBackendWslStartup } from './backend-wsl-startup'
 import { setDesktopCoreWslStartup } from '../orcad/profile-state/orcad-profile-state-startup'
+
+// In-process callers need a non-empty caller credential; random per launch.
+const BACKEND_IPC_AUTH = randomUUID()
 
 export type DesktopBackendRuntimeHost = {
   invokeControl(method: string, params: unknown, signal: AbortSignal): Promise<unknown>
@@ -187,7 +191,7 @@ export async function startDesktopBackendRuntimeHost(args: {
         return dispatcher.dispatch(
           {
             id: 'desktop-ipc',
-            authToken: 'desktop-ipc',
+            authToken: BACKEND_IPC_AUTH,
             orchestrationContractVersion:
               rpc.orchestration?.contractVersion ?? ORCHESTRATION_CONTRACT_VERSION,
             orchestrationRequestId: rpc.orchestration?.requestId,
@@ -205,7 +209,7 @@ export async function startDesktopBackendRuntimeHost(args: {
         await dispatcher.dispatchStreamingObjects(
           {
             id: rpc.subscriptionId,
-            authToken: 'desktop-ipc',
+            authToken: BACKEND_IPC_AUTH,
             method: rpc.method,
             params: rpc.params
           },

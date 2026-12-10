@@ -3,6 +3,9 @@ import { RpcDispatcher, type DispatcherOptions } from '../../runtime/rpc/dispatc
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import type { PluginRuntimeRpc } from '../workers/host-api/plugin-host-runtime-call'
 
+// In-process callers need a non-empty caller credential; random per launch.
+const PLUGIN_HOST_AUTH = randomUUID()
+
 /** An error the runtime answered, with its code (`selector_not_found`, ...); `cause` is what the
  *  handler threw, for callers that tell refusals apart by class. */
 export class PluginRuntimeRpcError extends Error {
@@ -31,7 +34,7 @@ export function pluginRuntimeRpc(
     let refusal: unknown = null
     let thrown: unknown
     const response = await dispatcher.dispatch(
-      { id: randomUUID(), authToken: 'plugin-host', method, params },
+      { id: randomUUID(), authToken: PLUGIN_HOST_AUTH, method, params },
       {
         // Why the CLI's identity: a mod's action is automation, as an agent's `orca` call is.
         caller: { kind: 'local-cli' },

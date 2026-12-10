@@ -54,6 +54,9 @@ import { feedAgentSessionStats } from '../stats/agent-session-stats-feed'
 import { feedPRRefreshStats } from '../stats/pr-refresh-stats-feed'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 
+// In-process callers need a non-empty caller credential; random per launch.
+const BROWSER_AUTOMATION_AUTH = randomUUID()
+
 export type DesktopCorePaths = {
   userData: string
   home: string
@@ -184,7 +187,7 @@ function startBrowserAutomation(
   const dispatcher = new RpcDispatcher({ runtime, ...DEFAULT_RPC_DISPATCH_CONFIG })
   native.configureBrowserAutomation(async (method, params, agent, signal) => {
     const response = await dispatcher.dispatch(
-      { id: randomUUID(), authToken: 'local-browser-client-automation', method, params },
+      { id: randomUUID(), authToken: BROWSER_AUTOMATION_AUTH, method, params },
       // Why: the cursor, glow and tab badge key off an agent caller; relayed people are not one.
       { signal, caller: agent ? LOCAL_CLI_RPC_CALLER : DESKTOP_RPC_CALLER }
     )

@@ -7,6 +7,7 @@ import { admitProcessTreeKill } from '@orca/process-host/process-tree-kill-gate'
 import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
 import { GrowingByteBuffer } from '@orca/process-host/growing-byte-buffer'
 import { windowsSystem32Binary } from '@orca/process-host/windows-system-binary'
+import { shellCommandInvocation } from '../../shell/launch/shell-command-invocation'
 
 export const DEFAULT_MAX_CAPTURE_BYTES = 1024 * 1024
 const CANCEL_FORCE_KILL_DELAY_MS = 5_000
@@ -59,11 +60,12 @@ export async function runRecipeCommand(args: {
     let child: ChildProcessWithoutNullStreams
     try {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: spawn without a stdio option always pipes stdin/stdout/stderr.
-      child = spawnCommand(args.command, {
+      const invocation = shellCommandInvocation(args.command)
+      child = spawnCommand(invocation.file, invocation.args, {
         cwd: args.repoPath,
         detached: process.platform !== 'win32',
         env: buildRecipeEnv(args, args.mode, args.context, args.resultSchemaVersion),
-        shell: true,
+        windowsVerbatimArguments: invocation.windowsVerbatimArguments,
         windowsHide: true
       }) as ChildProcessWithoutNullStreams
     } catch (error) {
