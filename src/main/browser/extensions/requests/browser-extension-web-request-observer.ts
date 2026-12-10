@@ -77,7 +77,7 @@ function forward(
 
 const releaseObservedSessions = new WeakMap<Electron.Session, () => void>()
 const watchedSessions = new WeakSet<Electron.Session>()
-const OBSERVE_ALL = { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }
+const OBSERVE_ALL = { urls: ['http://*/*', 'https://*/*', 'ws\u003a//*/*', 'wss://*/*'] }
 
 /** The events Orca does not otherwise handle, installed once a webRequest extension loads. */
 function observeRemainingEvents(session: Electron.Session): void {

@@ -20,18 +20,18 @@ import {
 } from './host-direct-endpoint-persistence'
 import { loadStoredHostProfiles, writeStoredHostProfiles } from './host-metadata-store'
 
-const LAN = 'ws://192.168.1.5:6768'
-const MOVED_LAN = 'ws://192.168.1.9:6768'
-const TAILNET = 'ws://100.101.1.2:6768'
+const LAN = 'ws\u003a//192.168.1.5:6768'
+const MOVED_LAN = 'ws\u003a//192.168.1.9:6768'
+const TAILNET = 'ws\u003a//100.101.1.2:6768'
 
 describe('following a desktop direct endpoint', () => {
   it('offers only same-kind replacements for an address the desktop no longer lists', () => {
     const host = { endpoint: LAN, directEndpointOrigin: 'host' as const }
     expect(directEndpointCandidates(host, [TAILNET, MOVED_LAN, MOVED_LAN])).toEqual([MOVED_LAN])
     // A VPN or second NIC listed first must not win over the address in the old subnet.
-    expect(directEndpointCandidates(host, ['ws://10.8.0.5:6768', MOVED_LAN])).toEqual([
+    expect(directEndpointCandidates(host, ['ws\u003a//10.8.0.5:6768', MOVED_LAN])).toEqual([
       MOVED_LAN,
-      'ws://10.8.0.5:6768'
+      'ws\u003a//10.8.0.5:6768'
     ])
     // Still listed: keep it even though the desktop now prefers Tailscale.
     expect(directEndpointCandidates(host, [TAILNET, LAN])).toEqual([])
@@ -54,7 +54,11 @@ describe('following a desktop direct endpoint', () => {
         lastConnected: 1
       }
     ])
-    const dead = ['ws://192.168.1.6:6768', 'ws://192.168.1.7:6768', 'ws://192.168.1.8:6768']
+    const dead = [
+      'ws\u003a//192.168.1.6:6768',
+      'ws\u003a//192.168.1.7:6768',
+      'ws\u003a//192.168.1.8:6768'
+    ]
     const host = createFakeRpcClient()
     const dialed: string[] = []
     let now = 1_000
@@ -121,7 +125,7 @@ describe('following a desktop direct endpoint', () => {
         lastConnected: 1
       }
     ])
-    await adoptHostDirectEndpoint('h1', MOVED_LAN, 'ws://192.168.1.20:6768')
+    await adoptHostDirectEndpoint('h1', MOVED_LAN, 'ws\u003a//192.168.1.20:6768')
     await markHostDirectEndpointListed('h1', [MOVED_LAN])
     expect(await loadStoredHostProfiles()).toEqual([
       expect.objectContaining({ endpoint: MOVED_LAN, directEndpointOrigin: 'manual' })

@@ -79,7 +79,9 @@ export function openNodeAes256Gcm(
   aad: Uint8Array
 ): Uint8Array | null {
   try {
-    const decipher = createDecipheriv('aes-256-gcm', key, iv)
+    const decipher = createDecipheriv('aes-256-gcm', key, iv, {
+      authTagLength: AES_GCM_TAG_LENGTH
+    })
     decipher.setAAD(aad)
     decipher.setAuthTag(frame.subarray(AES_GCM_IV_LENGTH, AES_GCM_IV_LENGTH + AES_GCM_TAG_LENGTH))
     const plaintext = decipher.update(frame.subarray(AES_GCM_IV_LENGTH + AES_GCM_TAG_LENGTH))

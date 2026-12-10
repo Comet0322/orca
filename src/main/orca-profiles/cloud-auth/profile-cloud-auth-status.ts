@@ -6,6 +6,9 @@ import { getOrcaCloudAuthConfig, isOrcaCloudDevAuthEnabled } from './profile-clo
 import { readCloudSession } from '../cloud-session/profile-cloud-session-owner'
 import { sessionBelongsToProfile } from '../cloud-session/profile-cloud-session-identity'
 
+const ACCOUNT_MISMATCH_MESSAGE =
+  'The saved sign-in belongs to a different Orca account. Sign in again.'
+
 function withManagedGate(status: OrcaProfileAuthStatus): OrcaProfileAuthStatus {
   const managedGate = evaluateManagedAuthGate(getManagedPolicyState(), status)
   return managedGate ? { ...status, managedGate } : status
@@ -51,7 +54,7 @@ export function getOrcaProfileAuthStatusFromProfile(
       state: 'reconnect-required',
       persistence: 'none',
       cloud,
-      credentialError: 'The saved sign-in belongs to a different Orca account. Sign in again.'
+      credentialError: ACCOUNT_MISMATCH_MESSAGE
     })
   }
   if (session.status === 'found') {

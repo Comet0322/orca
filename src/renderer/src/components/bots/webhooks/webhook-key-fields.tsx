@@ -9,7 +9,7 @@ import { useWebhookKey } from './use-webhook-key'
 
 const MASK = '••••••••'
 // A literal HTTP header, the same in every language.
-const BEARER_HEADER = 'Authorization: Bearer'
+const HEADER_LABEL = 'Authorization: Bearer'
 
 /**
  * One labelled line: a fixed label column, the value, then its actions at the end. In a narrow
@@ -119,7 +119,7 @@ export function WebhookKeyFields({
             </Button>
           }
         >
-          {`${BEARER_HEADER} ${revealed ? revealed.key : MASK}`}
+          {`${HEADER_LABEL} ${revealed ? revealed.key : MASK}`}
         </WebhookField>
       ) : null}
     </>

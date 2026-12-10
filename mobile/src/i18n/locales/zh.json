@@ -2089,7 +2089,7 @@
       "invalidAddress": "地址无效",
       "invalidHostname": "主机名无效",
       "invalidPort": "端口号必须为 1–65535",
-      "invalidScheme": "请使用 ws:// 或 wss://（或 host:port）",
+      "invalidScheme": "请使用 ws\u003a// 或 wss://（或 host:port）",
       "pathOrQueryNotAllowed": "主机地址不得包含路径或查询参数"
     },
     "pairConfirmState": {

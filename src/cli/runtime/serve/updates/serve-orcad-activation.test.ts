@@ -451,7 +451,7 @@ describe.skipIf(process.platform === 'win32')('foreground update candidate', () 
     const launch = launchCandidate(
       `on('arm', () => { bound({ pid: process.pid + 1 });
          process.send({ type: 'orca:serve-supervisor', txn: 'another-cutover', kind: 'bound',
-           bound: { pid: process.pid, runtimeId: 'x', boundEndpoint: 'ws://x', health: {} } }); });`,
+           bound: { pid: process.pid, runtimeId: 'x', boundEndpoint: 'ws\u003a//x', health: {} } }); });`,
       { commit, timeoutMs: 400 }
     )
     const result = await launch.result

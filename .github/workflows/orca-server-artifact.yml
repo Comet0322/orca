@@ -115,9 +115,10 @@ jobs:
         run: pnpm build:orcad-template --targets "$TARGET"
       - name: Pack the tarball
         if: steps.supported.outputs.supported == 'true'
+        env:
+          EXPECTED_RUNTIME: ${{ inputs.standalone_bun && 'standalone-bun' || 'node' }}
         run: |
           pnpm build:packages
-          EXPECTED_RUNTIME="${{ inputs.standalone_bun && 'standalone-bun' || 'node' }}"
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" node config/scripts/orcad-distribution/server-artifact/pack-orcad-server-artifact.mjs --template out/orcad-template --target "$TARGET" --expected-runtime "$EXPECTED_RUNTIME" --out-dir out/orca-server
           {
             echo "### orca-server-linux-${{ matrix.arch }}"

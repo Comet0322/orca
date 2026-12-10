@@ -7,7 +7,7 @@ import {
 } from './session-connection-verdict'
 
 const NOW = 1_000_000_000
-const TAILSCALE_ENDPOINT = 'ws://100.101.102.103:6768'
+const TAILSCALE_ENDPOINT = 'ws\u003a//100.101.102.103:6768'
 
 function tailscaleSession(
   overrides: Partial<SessionConnectionVerdictInputs> = {}

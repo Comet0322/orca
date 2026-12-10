@@ -10,7 +10,7 @@ const GO_INTEGRATION_ID = 'opencode-go'
 const CONSOLE_INTEGRATION_ID = 'opencode'
 const CONSOLE_HOSTS = new Set(['opencode.ai', 'console.opencode.ai'])
 // OpenCode's own credential order (packages/core/src/credential.ts).
-const CREDENTIAL_ORDER = 'ORDER BY active DESC, time_created DESC, id DESC'
+const NEWEST_ACTIVE_FIRST = 'ORDER BY active DESC, time_created DESC, id DESC'
 const MISSING: OpenCodeGoStoredCredential = { status: 'missing' }
 
 function trimmed(value: unknown): string | null {
@@ -81,7 +81,7 @@ export function readOpenCodeGoStoredCredential(dbPath: string): OpenCodeGoStored
       }
       const goRows: unknown[] = db
         .prepare(
-          `SELECT value FROM credential WHERE integration_id = ? ${CREDENTIAL_ORDER} LIMIT 8`
+          `SELECT value FROM credential WHERE integration_id = ? ${NEWEST_ACTIVE_FIRST} LIMIT 8`
         )
         .all(GO_INTEGRATION_ID)
       for (const row of goRows) {
@@ -102,7 +102,7 @@ export function readOpenCodeGoStoredCredential(dbPath: string): OpenCodeGoStored
       const login = credentialValue(
         db
           .prepare(
-            `SELECT value FROM credential WHERE integration_id = ? ${CREDENTIAL_ORDER} LIMIT 1`
+            `SELECT value FROM credential WHERE integration_id = ? ${NEWEST_ACTIVE_FIRST} LIMIT 1`
           )
           .get(CONSOLE_INTEGRATION_ID)
       )

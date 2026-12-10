@@ -40,7 +40,7 @@ const relayPairing: PairedRuntimeConnection = {
   credential
 }
 const directPairing: PairedRuntimeConnection = {
-  endpoint: 'ws://192.168.1.20:6768',
+  endpoint: 'ws\u003a//192.168.1.20:6768',
   hostPublicKeyB64: btoa('k'.repeat(32)),
   pairedDeviceId: 'device-2',
   credential

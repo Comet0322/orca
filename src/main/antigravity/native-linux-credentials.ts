@@ -149,13 +149,13 @@ function readFailed(): Error {
 }
 
 // `search` prints the raw secret, which may span lines, between these two line prefixes.
-const SEARCH_SECRET_START = '\nsecret = '
-const SEARCH_SECRET_END = '\ncreated = '
+const SEARCH_VALUE_START = '\nsecret = '
+const SEARCH_VALUE_END = '\ncreated = '
 
 async function search(signal?: AbortSignal): Promise<AntigravityNativeCredential> {
   const result = await run('secret-tool', ['search', ...ITEM_ATTRIBUTES], undefined, signal)
-  const start = result.stdout.indexOf(SEARCH_SECRET_START)
-  const end = result.stdout.lastIndexOf(SEARCH_SECRET_END)
+  const start = result.stdout.indexOf(SEARCH_VALUE_START)
+  const end = result.stdout.lastIndexOf(SEARCH_VALUE_END)
   if (
     signal?.aborted ||
     result.code !== 0 ||
@@ -163,11 +163,11 @@ async function search(signal?: AbortSignal): Promise<AntigravityNativeCredential
     result.signal ||
     result.outputTruncated ||
     start === -1 ||
-    end < start + SEARCH_SECRET_START.length
+    end < start + SEARCH_VALUE_START.length
   ) {
     throw readFailed()
   }
-  const secret = result.stdout.slice(start + SEARCH_SECRET_START.length, end)
+  const secret = result.stdout.slice(start + SEARCH_VALUE_START.length, end)
   return parseAntigravityNativeCredential(decodeAntigravityKeychainValue(secret))
 }
 

@@ -52,6 +52,9 @@ import {
   type LookUsageLimit
 } from './bot-background-run-history'
 
+const LOOKS_SENSITIVE_MESSAGE =
+  'The request looks like it contains a credential. Leave secrets out of suggestions.'
+
 export type BotLookState = BackgroundRuns & {
   /** When the bot first had a conversation; looks start one interval after it. */
   armedAt?: number
@@ -88,7 +91,7 @@ export const SUGGEST_REFUSALS = {
   full: `You already suggested ${SUGGESTION_LIMITS.perRun} this time. Stop here.`,
   repeated: 'Already suggested in this run.',
   dismissed: 'They dismissed this recently. Don’t suggest it again, in any wording.',
-  secret: 'The request looks like it contains a credential. Leave secrets out of suggestions.'
+  secret: LOOKS_SENSITIVE_MESSAGE
 } as const
 
 function inRun(state: BotLookState, sessionId: string): LookAroundRun | undefined {

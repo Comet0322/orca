@@ -20,7 +20,7 @@ import {
 export type { SlackSetupProblem }
 
 /** Slack refused the saved token itself; `slack_refused` is any refusal, so it keeps its own words. */
-const TOKEN_REJECTED = 'grant_expired'
+const GRANT_EXPIRED_CODE = 'grant_expired'
 
 /** What an unreachable server's calls fail with; a refusal or this computer's own failure is not the outage's. */
 const failedForHost = (step: BotSlackSetupStep): boolean =>
@@ -42,7 +42,7 @@ export function slackSetupProblem(
       if (outage?.reconnectable && failedForHost(step)) {
         return { kind: outage.kind, code: step.code, environmentId: outage.environmentId }
       }
-      return step.code === TOKEN_REJECTED
+      return step.code === GRANT_EXPIRED_CODE
         ? {
             kind: 'token-rejected',
             code: step.code,

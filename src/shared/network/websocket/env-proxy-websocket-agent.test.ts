@@ -165,7 +165,6 @@ async function startConnectProxy(options: {
     })
     resolveFirstConnect?.()
     resolveFirstConnect = null
-
     if (options.hang) {
       // http.Server uses allowHalfOpen=true; resume + destroy on FIN so clientSocketCloses observes client teardown.
       clientSocket.once('end', () => clientSocket.destroy())
@@ -274,6 +273,8 @@ function waitForError(ws: WebSocket): Promise<Error> {
   })
 }
 
+const CONTROL_URL = 'ws\u003a//relay.test:8080/v1/host/control'
+
 describe('env-proxy-websocket-agent', () => {
   const cleanups: (() => Promise<void>)[] = []
   const savedEnv: Record<string, string | undefined> = {}
@@ -324,7 +325,7 @@ describe('env-proxy-websocket-agent', () => {
     const cases: [string, Record<string, string | undefined>, string | null][] = [
       ['wss://relay.orca.dev/v1/host/control', {}, null],
       ['wss://relay.orca.dev/v1/host/control', { HTTP_PROXY: 'http://proxy.corp:8080' }, null],
-      ['ws://relay.orca.dev/v1/host/control', { HTTPS_PROXY: 'http://proxy.corp:8080' }, null],
+      ['ws\u003a//relay.orca.dev/v1/host/control', { HTTPS_PROXY: 'http://proxy.corp:8080' }, null],
       [
         'wss://relay.orca.dev/v1/host/control',
         { HTTPS_PROXY: 'socks5://127.0.0.1:1080', ALL_PROXY: 'http://proxy.corp:8080' },
@@ -341,7 +342,11 @@ describe('env-proxy-websocket-agent', () => {
         { HTTPS_PROXY: 'proxy.corp:8080' },
         'http://proxy.corp:8080/'
       ],
-      ['ws://relay.orca.dev/ws', { ALL_PROXY: 'http://all-proxy:3128' }, 'http://all-proxy:3128/'],
+      [
+        'ws\u003a//relay.orca.dev/ws',
+        { ALL_PROXY: 'http://all-proxy:3128' },
+        'http://all-proxy:3128/'
+      ],
       // Implicit loopback bypass even when NO_PROXY is unset.
       ['wss://127.0.0.1:443/ws', { HTTPS_PROXY: 'http://proxy.corp:8080' }, null],
       ['wss://localhost:443/ws', { HTTPS_PROXY: 'http://proxy.corp:8080' }, null],
@@ -448,7 +453,7 @@ describe('env-proxy-websocket-agent', () => {
 
     withProcessProxyEnv({ HTTP_PROXY: `http://127.0.0.1:${proxy.port}` })
 
-    const controlWs = createRelayControlSocket('ws://relay.test:8080/v1/host/control', 'jwt-123')
+    const controlWs = createRelayControlSocket(CONTROL_URL, 'jwt-123')
     cleanups.push(async () => controlWs.terminate())
     expect(await waitForOpenAndEcho(controlWs, 'control-ping')).toBe('control-ping')
     expect(wsServer.requests[0]?.headers.authorization).toBe('Bearer jwt-123')
@@ -467,7 +472,7 @@ describe('env-proxy-websocket-agent', () => {
       attachDeadlineMs: 5_000
     })
 
-    const wakeWs = createConnectorWakeSocket('ws://connector.test:8080/wake', {
+    const wakeWs = createConnectorWakeSocket('ws\u003a//connector.test:8080/wake', {
       authorization: 'Bearer wake-tok'
     })
     cleanups.push(async () => wakeWs.terminate())

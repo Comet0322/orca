@@ -5,7 +5,7 @@ import {
   classifyListFetchError
 } from './glab-error-classification'
 
-const TOKEN_REJECTED =
+const GRANT_EXPIRED_CODE =
   'GitLab rejected the request (HTTP 401). Your glab token may be expired, revoked or missing; run `glab auth login` or update GITLAB_TOKEN.'
 
 describe('glab error classification', () => {
@@ -19,7 +19,7 @@ describe('glab error classification', () => {
   ])('explains a rejected token on list banners: %s', (stderr) => {
     expect(classifyListFetchError(new Error(stderr), 'merge requests')).toEqual({
       type: 'permission_denied',
-      message: TOKEN_REJECTED
+      message: GRANT_EXPIRED_CODE
     })
   })
 

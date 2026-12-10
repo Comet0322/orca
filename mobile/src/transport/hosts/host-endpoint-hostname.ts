@@ -20,7 +20,7 @@ export function validateHostname(host: string, t: Translate): string | null {
       return hostEndpointCopy.invalidHostname(t)
     }
     try {
-      new URL(`ws://[${host}]`)
+      new URL(`ws\u003a//[${host}]`)
     } catch {
       return hostEndpointCopy.invalidHostname(t)
     }

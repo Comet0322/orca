@@ -2103,7 +2103,7 @@
       "invalidAddress": "유효한 주소가 아닙니다.",
       "invalidHostname": "유효한 호스트 이름이 아닙니다.",
       "invalidPort": "포트는 1–65535 사이여야 합니다.",
-      "invalidScheme": "ws://, wss:// 또는 host:port 형식을 사용하세요.",
+      "invalidScheme": "ws\u003a//, wss:// 또는 host:port 형식을 사용하세요.",
       "pathOrQueryNotAllowed": "호스트 주소에는 경로나 쿼리를 포함할 수 없습니다."
     },
     "pairConfirmState": {

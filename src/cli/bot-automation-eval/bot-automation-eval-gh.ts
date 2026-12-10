@@ -36,7 +36,7 @@ export const GH_SIGNED_OUT_CODE = 4
 const GH_STATUS_SIGNED_OUT =
   'You are not logged into any GitHub hosts. To log in, run: gh auth login\n'
 // gh's own text for `auth token` with no stored token (cli/cli pkg/cmd/auth/token).
-const GH_TOKEN_SIGNED_OUT = 'no oauth token found for github.com\n'
+const GH_SIGNED_OUT_MESSAGE = 'no oauth token found for github.com\n'
 
 function bodyOf(parsed: Parsed, stdin: () => string, files: (path: string) => string): string {
   const body = first(parsed, '--body', '-b')
@@ -125,7 +125,7 @@ export function runGh(
       return fail(GH_STATUS_SIGNED_OUT)
     }
     if (command === 'auth token') {
-      return fail(GH_TOKEN_SIGNED_OUT)
+      return fail(GH_SIGNED_OUT_MESSAGE)
     }
     return fail(GH_SIGNED_OUT_STDERR, GH_SIGNED_OUT_CODE)
   }

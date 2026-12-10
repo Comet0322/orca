@@ -164,17 +164,18 @@ export async function migratePairedHostDeviceKey(args: {
   if (!existing || args.shouldAbort?.()) {
     return null
   }
+  const { publicKeyB64, secretKeyB64 } = existing
   if (existing.state === 'active') {
     return {
-      publicKeyB64: existing.publicKeyB64,
-      secretKeyB64: existing.secretKeyB64,
+      publicKeyB64,
+      secretKeyB64,
       deviceId: existing.deviceId
     }
   }
   const deviceLabel = args.deviceLabel ?? resolveMobileDeviceLabel()
   const registered = await submitDeviceKeyRegistration({
     client: args.client,
-    keyPair: { publicKeyB64: existing.publicKeyB64, secretKeyB64: existing.secretKeyB64 },
+    keyPair: { publicKeyB64, secretKeyB64 },
     capabilities: args.capabilities,
     deviceLabel,
     log: args.log

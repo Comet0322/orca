@@ -6,10 +6,10 @@ import { GoogleToolError } from './google-api-client'
 
 export type GmailRef = { kind: 'thread' | 'msg'; id: string }
 
-const TOKEN_ALPHABET = 'BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz'
+const REF_ALPHABET = 'BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz'
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 const HEX_ID = /^[0-9a-f]{16}$/i
-const VIEW_TOKEN = new RegExp(`^[${TOKEN_ALPHABET}]{20,200}$`)
+const VIEW_TOKEN = new RegExp(`^[${REF_ALPHABET}]{20,200}$`)
 const GMAIL_LINK = 'https://mail.google.com/'
 
 const UNREADABLE_LINK =
@@ -22,7 +22,7 @@ export function decodeGmailViewToken(token: string): GmailRef | null {
   }
   let value = 0n
   for (const char of token) {
-    value = value * 40n + BigInt(TOKEN_ALPHABET.indexOf(char))
+    value = value * 40n + BigInt(REF_ALPHABET.indexOf(char))
   }
   let base64 = ''
   for (; value > 0n; value /= 64n) {

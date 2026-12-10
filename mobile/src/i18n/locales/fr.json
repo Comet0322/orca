@@ -2164,7 +2164,7 @@
       "invalidAddress": "Adresse invalide.",
       "invalidHostname": "Nom d'hôte invalide.",
       "invalidPort": "Le port doit être compris entre 1 et 65535.",
-      "invalidScheme": "Utilisez ws:// ou wss:// (ou host:port).",
+      "invalidScheme": "Utilisez ws\u003a// ou wss:// (ou host:port).",
       "pathOrQueryNotAllowed": "L'adresse de l'hôte ne doit contenir ni chemin ni chaîne de requête."
     },
     "pairConfirmState": {

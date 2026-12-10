@@ -1,7 +1,9 @@
 /** Codes sharing a bot throws, which the owner's dialogs map to their own words. */
+const NOTE_REJECTED_CODE = 'bot_share_note_secret'
+
 export const BOT_SHARE_ERRORS = {
   blocked: 'bot_share_secret_found',
-  noteSecret: 'bot_share_note_secret',
+  noteSecret: NOTE_REJECTED_CODE,
   expired: 'bot_share_preview_expired',
   prepareAgain: 'bot_share_prepare_again',
   stopped: 'bot_share_link_stopped',

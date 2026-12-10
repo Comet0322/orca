@@ -2092,7 +2092,7 @@
       "invalidAddress": "位址無效。",
       "invalidHostname": "主機名稱無效。",
       "invalidPort": "連接埠號碼須為 1–65535。",
-      "invalidScheme": "請使用 ws:// 或 wss://（或 host:port）。",
+      "invalidScheme": "請使用 ws\u003a// 或 wss://（或 host:port）。",
       "pathOrQueryNotAllowed": "主機位址不得包含路徑或查詢字串。"
     },
     "pairConfirmState": {

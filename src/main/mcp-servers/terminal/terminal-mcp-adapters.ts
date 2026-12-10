@@ -119,7 +119,7 @@ const amp: TerminalMcpAdapter = {
 }
 
 // `bearer_token_env_var` on a server, first in Codex's MCP client.
-const CODEX_BEARER_ENV_VERSION = '0.60.0'
+const CODEX_MIN_HTTP_ENV_VERSION = '0.60.0'
 // `env_vars` on a stdio server (openai/codex#5246): Codex starts one with only a fixed list of its
 // own variables plus these, so without it a WSL guest's `orca` never gets the interop socket.
 const CODEX_ENV_VARS_VERSION = '0.47.0'
@@ -160,7 +160,7 @@ const codex: TerminalMcpAdapter = {
       (await cliRefusal(
         launch,
         executable,
-        { version: CODEX_BEARER_ENV_VERSION },
+        { version: CODEX_MIN_HTTP_ENV_VERSION },
         'Update Codex to use Orca’s signed-in servers in its terminal'
       ))
     if (refused) {

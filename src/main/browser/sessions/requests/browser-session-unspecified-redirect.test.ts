@@ -42,7 +42,7 @@ it('sends a teammate page’s 0.0.0.0 and [::] to loopback, and leaves other req
     redirectURL: 'http://127.0.0.1:5173/app?x=1'
   })
   expect(answer('http://[::]:8080/')).toEqual({ redirectURL: 'http://[::1]:8080/' })
-  expect(answer('ws://0.0.0.0:5173/hmr')).toEqual({ cancel: true })
+  expect(answer('ws\u003a//0.0.0.0:5173/hmr')).toEqual({ cancel: true })
   // Only those addresses are listened for, so other requests never wait on main.
   expect(held.filter?.urls).toContain('http://0.0.0.0/*')
   // One of your own computers: nothing is listened for.

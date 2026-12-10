@@ -110,7 +110,7 @@ const GIT_DIAGNOSTIC_LINE_PATTERN = /^(?:fatal|error):(?:.*; try running\r?\n(?=
 // Why: remote.c wraps "not a full refname (i.e.," mid-clause.
 const WRAPPED_CLAUSE_TAIL_PATTERN = /\s\([^()\s]*,$/
 // Why: Git Credential Manager prints this ahead of Git's own error.
-const CREDENTIAL_STORE_NOISE_LINE = 'fatal: No credential store has been selected.'
+const NO_STORE_SELECTED_LINE = 'fatal: No credential store has been selected.'
 // Why: ssh prints the cause unprefixed before this line, among follow-ups and notices (gitlab-shell banner, known-hosts, post-quantum).
 const REMOTE_READ_FAILURE_LINE = 'fatal: Could not read from remote repository.'
 export const REMOTE_READ_FAILURE_CAUSE_PATTERN =
@@ -145,7 +145,7 @@ function findDiagnosticLine(stderr: string): string | null {
   let credentialStoreLine: string | null = null
   for (const diagnostic of stderr.matchAll(GIT_DIAGNOSTIC_LINE_PATTERN)) {
     const line = diagnostic[0].replace(/\r?\n\s*/, ' ').trim()
-    if (line === CREDENTIAL_STORE_NOISE_LINE) {
+    if (line === NO_STORE_SELECTED_LINE) {
       credentialStoreLine = line
       continue
     }

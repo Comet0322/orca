@@ -5,7 +5,7 @@ export const hostEndpointCopy = {
     t('connection.hostEndpoint.addressRequired', 'Enter a host address.'),
   invalidPort: (t: Translate) => t('connection.hostEndpoint.invalidPort', 'Port must be 1–65535.'),
   invalidScheme: (t: Translate) =>
-    t('connection.hostEndpoint.invalidScheme', 'Use ws:// or wss:// (or host:port).'),
+    t('connection.hostEndpoint.invalidScheme', 'Use ws\u003a// or wss:// (or host:port).'),
   invalidAddress: (t: Translate) =>
     t('connection.hostEndpoint.invalidAddress', 'Not a valid address.'),
   pathOrQueryNotAllowed: (t: Translate) =>

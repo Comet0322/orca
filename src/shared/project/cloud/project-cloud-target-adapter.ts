@@ -1,6 +1,8 @@
 import type { Project, ProjectMember, ProjectSecretDeclaration } from '../project-types'
 import type { ProjectCloudMachineSize, ProjectCloudTarget } from './project-cloud-target-types'
 
+const DEFAULT_PROVIDER_MODE = 'hybrid'
+
 export type LegacyCloudEnvironmentInput = {
   id: string
   name: string
@@ -91,7 +93,7 @@ export function unifyLegacyCloudProject(args: {
       ? { activeBuildId: api?.buildId ?? env?.activeBuildId }
       : {}),
     ...(env?.githubInstallationId ? { githubInstallationId: env.githubInstallationId } : {}),
-    secretProviderMode: 'hybrid',
+    secretProviderMode: DEFAULT_PROVIDER_MODE,
     ...(env?.installScript?.trim() ? { installScriptOverride: env.installScript.trim() } : {})
   }
 

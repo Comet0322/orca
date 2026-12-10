@@ -10,7 +10,7 @@ import {
 } from '../web-storage'
 
 /** Frozen on first read so later first-run writes cannot make a fresh browser look existing. */
-export const WEB_DEFAULTS_COHORT_STORAGE_KEY = 'orca.web.defaultsCohort.v1'
+export const WEB_DEFAULTS_COHORT_STORAGE_SLOT = 'orca.web.defaultsCohort.v1'
 
 // The keybinding seeds record 'legacy' only when they found earlier Orca state; 'done' means fresh.
 const SEARCH_SEED_STORAGE_KEYS = [SEARCH_DEFAULTS_STORAGE_KEY, NON_MAC_SEARCH_DEFAULTS_STORAGE_KEY]
@@ -50,7 +50,7 @@ export function resetUnsavedWebCohortsForTests(): void {
 
 function readWebCohorts(rawStoredSettings: string | null): WebCohorts {
   const storage = window.localStorage
-  const frozen = storage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)
+  const frozen = storage.getItem(WEB_DEFAULTS_COHORT_STORAGE_SLOT)
   const frozenRail = storage.getItem(WEB_APP_RAIL_COHORT_STORAGE_KEY)
   if (isFrozen(frozen) && isFrozen(frozenRail)) {
     unsavedCohorts = null
@@ -72,7 +72,7 @@ function readWebCohorts(rawStoredSettings: string | null): WebCohorts {
   // Rail first: this build writes v1 only after the rail marker, so v1 alone means an earlier release wrote it.
   const kept =
     (isFrozen(frozenRail) || freezeCohort(WEB_APP_RAIL_COHORT_STORAGE_KEY, cohorts.railExisting)) &&
-    (isFrozen(frozen) || freezeCohort(WEB_DEFAULTS_COHORT_STORAGE_KEY, cohorts.existing))
+    (isFrozen(frozen) || freezeCohort(WEB_DEFAULTS_COHORT_STORAGE_SLOT, cohorts.existing))
   unsavedCohorts = kept ? null : cohorts
   return cohorts
 }

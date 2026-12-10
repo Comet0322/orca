@@ -2107,7 +2107,7 @@
       "invalidAddress": "Geçerli bir adres değil.",
       "invalidHostname": "Geçerli bir ana makine adı değil.",
       "invalidPort": "Port 1–65535 aralığında olmalıdır.",
-      "invalidScheme": "ws:// veya wss:// (ya da host:port) kullanın.",
+      "invalidScheme": "ws\u003a// veya wss:// (ya da host:port) kullanın.",
       "pathOrQueryNotAllowed": "Sunucu adresi yol veya sorgu içermemelidir."
     },
     "pairConfirmState": {

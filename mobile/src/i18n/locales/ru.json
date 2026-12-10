@@ -2221,7 +2221,7 @@
       "invalidAddress": "Некорректный адрес.",
       "invalidHostname": "Некорректное имя сервера.",
       "invalidPort": "Номер порта должен быть в диапазоне 1–65535.",
-      "invalidScheme": "Используйте ws:// или wss:// (либо host:port).",
+      "invalidScheme": "Используйте ws\u003a// или wss:// (либо host:port).",
       "pathOrQueryNotAllowed": "Адрес сервера не должен содержать путь или параметры запроса."
     },
     "pairConfirmState": {

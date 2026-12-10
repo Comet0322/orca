@@ -34,6 +34,8 @@ import type {
   LinearWorkspaceSelection
 } from '../../../shared/linear/workspace-types'
 
+const UNPROTECTED = 'plaintext'
+
 export type LinearClientForWorkspace = {
   workspace: LinearWorkspace
   client: LinearClient
@@ -178,7 +180,7 @@ export async function getStatus(): Promise<LinearConnectionStatus> {
   let credentialProtection: 'plaintext' | null = null
   for (const workspace of state.workspaces) {
     if ((await getWorkspaceTokenProtection(workspace.id)) === 'plaintext') {
-      credentialProtection = 'plaintext'
+      credentialProtection = UNPROTECTED
       break
     }
   }

@@ -93,7 +93,7 @@ export function openConnectLogin(
       publicKeyOf(ephemeralRaw.toString('base64url')),
       Buffer.concat([ephemeralRaw, Buffer.from(key.publicKey, 'base64url')])
     )
-    const decipher = createDecipheriv('aes-256-gcm', derived, iv)
+    const decipher = createDecipheriv('aes-256-gcm', derived, iv, { authTagLength: TAG_BYTES })
     decipher.setAuthTag(tag)
     const plain = Buffer.concat([
       decipher.update(bytes.subarray(KEY_BYTES + IV_BYTES + TAG_BYTES)),

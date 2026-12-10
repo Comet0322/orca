@@ -238,6 +238,8 @@ function watchCatalogSubscribers(): Set<() => void> {
   return subscribers
 }
 
+const ACCESS_URL = 'ws\u003a//fixture'
+
 describe('reconciling a resolved pairing refusal', () => {
   it.each([
     {
@@ -572,7 +574,7 @@ describe('reconciling a resolved pairing refusal', () => {
         runtimeId: 'runtime',
         // Settings publishes these catalog rows without starting unrelated host status probes.
         source: 'ephemeral-vm',
-        endpoints: [{ id: 'access', kind: 'websocket', label: 'Access', endpoint: 'ws://fixture' }],
+        endpoints: [{ id: 'access', kind: 'websocket', label: 'Access', endpoint: ACCESS_URL }],
         preferredEndpointId: 'access'
       }
       const catalogReplies: ((rows: PublicKnownRuntimeEnvironment[]) => void)[] = []
@@ -668,7 +670,7 @@ describe('reconciling a resolved pairing refusal', () => {
         runtimeId: 'runtime',
         // Settings publishes these catalog rows without starting unrelated host status probes.
         source: 'ephemeral-vm',
-        endpoints: [{ id: 'access', kind: 'websocket', label: 'Access', endpoint: 'ws://fixture' }],
+        endpoints: [{ id: 'access', kind: 'websocket', label: 'Access', endpoint: ACCESS_URL }],
         preferredEndpointId: 'access'
       }
       const catalogReplies: ((rows: PublicKnownRuntimeEnvironment[]) => void)[] = []

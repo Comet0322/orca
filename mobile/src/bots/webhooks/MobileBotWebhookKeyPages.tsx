@@ -29,7 +29,7 @@ import { MobileBotTextButton } from '../MobileBotTextButton'
 import type { PhoneWebhook } from './mobile-webhook-operations'
 
 // A made secret is copied, never shown.
-const SECRET_MASK = '••••••••'
+const HIDDEN_VALUE_MASK = '••••••••'
 
 /** Rotate key…: a new key, with the old one either kept a while or stopped now. */
 export function MobileBotWebhookRotate(props: {
@@ -183,7 +183,7 @@ export function MobileBotWebhookSecret(props: {
         >
           <ListRow
             title={t('bots.webhooks.secret.title', 'Signing secret')}
-            subtitle={SECRET_MASK}
+            subtitle={HIDDEN_VALUE_MASK}
             subtitleMono
             accessory={
               <MobileBotTextButton

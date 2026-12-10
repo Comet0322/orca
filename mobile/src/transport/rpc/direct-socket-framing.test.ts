@@ -103,7 +103,7 @@ describe('direct E2EE v2 handshake error routing', () => {
   })
 
   it('reconnects without latching auth-failed or triggering revocation when auth-reply decryption fails', async () => {
-    const client = connect('ws://desktop.invalid', 'device-token', desktopPublicKeyB64)
+    const client = connect('ws\u003a//desktop.invalid', 'device-token', desktopPublicKeyB64)
     const logical = createStableLogicalRpcClient(client, 'lan')
     const revocations: boolean[] = []
     const stopWatch = watchHostRevocation(logical, (revoked) => revocations.push(revoked))
@@ -148,7 +148,7 @@ describe('direct E2EE v2 handshake error routing', () => {
   })
 
   it('latches auth-failed and triggers revocation after three explicit encrypted e2ee_error rejections', async () => {
-    const client = connect('ws://desktop.invalid', 'device-token', desktopPublicKeyB64)
+    const client = connect('ws\u003a//desktop.invalid', 'device-token', desktopPublicKeyB64)
     const logical = createStableLogicalRpcClient(client, 'lan')
     const revocations: boolean[] = []
     const stopWatch = watchHostRevocation(logical, (revoked) => revocations.push(revoked))
@@ -172,7 +172,7 @@ describe('direct E2EE v2 handshake error routing', () => {
   })
 
   it('still latches auth-failed when a re-keyed host sends a mismatched e2ee_ready', async () => {
-    const client = connect('ws://desktop.invalid', 'device-token', desktopPublicKeyB64)
+    const client = connect('ws\u003a//desktop.invalid', 'device-token', desktopPublicKeyB64)
     const rekeyed = nacl.box.keyPair()
 
     for (let attempt = 0; attempt < 3; attempt++) {

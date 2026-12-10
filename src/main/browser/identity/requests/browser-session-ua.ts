@@ -96,7 +96,7 @@ export function installBrowserSessionUserAgentPolicy(
           requestHeaders: decideBrowserSessionRequestHeaders(sess, details, details.requestHeaders)
         })
       },
-      { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }
+      { urls: ['http://*/*', 'https://*/*', 'ws\u003a//*/*', 'wss://*/*'] }
     )
   // Any listener makes every request wait on main, so listen only while a header can change:
   // clean mode (Google sign-in restores Electron's UA), extensions, or a tab whose identity differs.

@@ -38,12 +38,12 @@ function environment(id: string, address: string): PublicKnownRuntimeEnvironment
 }
 
 const servers: PublicKnownRuntimeEnvironment[] = [
-  { ...environment('dev-box', 'ws://192.0.2.12:6768'), connectionDependency: 'ssh-tunnel' },
-  environment('gpu-runner', 'ws://192.0.2.13:6768'),
-  environment('home-desktop', 'ws://192.0.2.14:6768')
+  { ...environment('dev-box', 'ws\u003a//192.0.2.12:6768'), connectionDependency: 'ssh-tunnel' },
+  environment('gpu-runner', 'ws\u003a//192.0.2.13:6768'),
+  environment('home-desktop', 'ws\u003a//192.0.2.14:6768')
 ]
 const wslHost: PublicKnownRuntimeEnvironment = {
-  ...environment('ubuntu-wsl', 'ws://192.0.2.16:6768'),
+  ...environment('ubuntu-wsl', 'ws\u003a//192.0.2.16:6768'),
   name: 'Ubuntu (WSL)',
   orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
@@ -264,7 +264,7 @@ export const minimumNoTargetVersion = paneFixture({
   activeId: 'no-target',
   saved: [
     {
-      ...environment('no-target', 'ws://192.0.2.17:6768'),
+      ...environment('no-target', 'ws\u003a//192.0.2.17:6768'),
       connectionDependency: 'ssh-tunnel'
     }
   ]

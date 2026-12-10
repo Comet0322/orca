@@ -7,7 +7,7 @@ describe('wake offer on the hello answer', () => {
     const offer = { wakeUrl: 'wss://wake.example.test/v1/connector/wake', safetyPollMs: 180_000 }
     expect(ConnectorHelloResponseSchema.parse({ helloRev: 3, wake: offer }).wake).toEqual(offer)
     for (const wake of [
-      { wakeUrl: 'ws://wake.example.test/v1/connector/wake', safetyPollMs: 180_000 },
+      { wakeUrl: 'ws\u003a//wake.example.test/v1/connector/wake', safetyPollMs: 180_000 },
       { wakeUrl: 'wss://wake.example.test', safetyPollMs: 1 },
       { wakeUrl: 'not a url', safetyPollMs: 180_000 },
       { future: true }

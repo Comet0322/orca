@@ -2103,7 +2103,7 @@
       "invalidAddress": "無効なアドレスです。",
       "invalidHostname": "無効なホスト名です。",
       "invalidPort": "ポート番号は1〜65535で指定してください。",
-      "invalidScheme": "ws://、wss://、または host:port を使用してください。",
+      "invalidScheme": "ws\u003a//、wss://、または host:port を使用してください。",
       "pathOrQueryNotAllowed": "ホストのアドレスにパスやクエリを含めないでください。"
     },
     "pairConfirmState": {

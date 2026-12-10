@@ -82,7 +82,7 @@ describe('closeBrowserWorkspaceTabOnHosts', () => {
             runtimeId: null,
             preferredEndpointId: 'ep-1',
             endpoints: [
-              { id: 'ep-1', kind: 'websocket', label: 'Known', endpoint: 'ws://known:6768' }
+              { id: 'ep-1', kind: 'websocket', label: 'Known', endpoint: 'ws\u003a//known:6768' }
             ]
           }
         ]

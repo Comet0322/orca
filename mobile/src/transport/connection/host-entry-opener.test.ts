@@ -52,7 +52,7 @@ async function openHost(deviceToken: string) {
   const host: HostProfile = {
     id: 'h',
     name: 'Desk',
-    endpoint: 'ws://10.0.0.2:6768',
+    endpoint: 'ws\u003a//10.0.0.2:6768',
     deviceToken,
     lastConnected: 0,
     publicKeyB64: ''

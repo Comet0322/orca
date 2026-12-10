@@ -237,11 +237,22 @@ static int sync_directory(const char *main) {
   return synced ? 0 : fail_errno("sync", sync_error, 8);
 }
 
+/* Accepts only an absolute path with no "." or ".." component, so no argument can climb elsewhere. */
+static int plain_absolute_path(const char *input, char *out, size_t capacity) {
+  if (input[0] != '/' || snprintf(out, capacity, "%s", input) >= (int)capacity) return 0;
+  for (const char *p = out; (p = strstr(p, "/.")) != NULL; p += 2) {
+    if (p[2] == '/' || p[2] == '\0' || (p[2] == '.' && (p[3] == '/' || p[3] == '\0'))) return 0;
+  }
+  return 1;
+}
+
 int main(int argc, char **argv) {
   if (argc != 2 && argc != 3) return 2;
   int check = argc == 3 && strcmp(argv[2], "--check") == 0;
   if (argc == 3 && !check) return 2;
-  int fd = open(argv[1], (check ? O_RDONLY : O_RDWR) | O_CLOEXEC | O_NOFOLLOW);
+  char path[PATH_MAX];
+  if (!plain_absolute_path(argv[1], path, sizeof path)) return 2;
+  int fd = open(path, (check ? O_RDONLY : O_RDWR) | O_CLOEXEC | O_NOFOLLOW);
   if (fd < 0) return fail_errno("open", errno, 3);
   struct stat info, named;
   struct statfs volume;
@@ -262,7 +273,7 @@ int main(int argc, char **argv) {
   struct flock lock = {0};
   lock.l_type = F_WRLCK; lock.l_whence = SEEK_SET;
   lock.l_start = 0x40000000; lock.l_len = 512;
-  if (fstat(fd, &info) || lstat(argv[1], &named)) {
+  if (fstat(fd, &info) || lstat(path, &named)) {
     int error = errno;
     close(fd); return fail_errno("stat", error, 3);
   }
@@ -278,7 +289,7 @@ int main(int argc, char **argv) {
     int error = errno;
     close(fd); return fail_errno("lock", error == EAGAIN ? EBUSY : error, 6);
   }
-  if (lstat(argv[1], &named) || info.st_dev != named.st_dev || info.st_ino != named.st_ino) {
+  if (lstat(path, &named) || info.st_dev != named.st_dev || info.st_ino != named.st_ino) {
     close(fd); return 4;
   }
   puts("locked"); fflush(stdout);
@@ -287,27 +298,27 @@ int main(int argc, char **argv) {
     return close(fd) == 0 ? 0 : 5;
   }
   /* Still holding the lock: the path must name the locked file, with nothing pending beside it. */
-  if (lstat(argv[1], &named) || info.st_dev != named.st_dev || info.st_ino != named.st_ino) {
+  if (lstat(path, &named) || info.st_dev != named.st_dev || info.st_ino != named.st_ino) {
     close(fd); return 4;
   }
-  if (!companion_ok(argv[1], "-wal", (long long)wal) || !companion_ok(argv[1], "-shm", -1)) {
+  if (!companion_ok(path, "-wal", (long long)wal) || !companion_ok(path, "-shm", -1)) {
     close(fd); return 7;
   }
   /* A rollback journal of any size means an interrupted transaction: keep everything. */
   {
     char rollback[PATH_MAX];
     struct stat ignored;
-    if (snprintf(rollback, sizeof rollback, "%s-journal", argv[1]) >= (int)sizeof rollback ||
+    if (snprintf(rollback, sizeof rollback, "%s-journal", path) >= (int)sizeof rollback ||
         lstat(rollback, &ignored) == 0 || errno != ENOENT) {
       close(fd); return 7;
     }
   }
-  if (unlink(argv[1]) != 0) {
+  if (unlink(path) != 0) {
     int error = errno;
     close(fd); return fail_errno("unlink", error, 8);
   }
-  if (remove_companion(argv[1], "-wal") || remove_companion(argv[1], "-shm") ||
-      sync_directory(argv[1])) {
+  if (remove_companion(path, "-wal") || remove_companion(path, "-shm") ||
+      sync_directory(path)) {
     close(fd); return 8;
   }
   puts("retired"); fflush(stdout);

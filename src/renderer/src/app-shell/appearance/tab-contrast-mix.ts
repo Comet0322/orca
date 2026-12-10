@@ -16,7 +16,7 @@ const DARK_UNFOCUSED_STRIP_CARD_MIX = 55
 const UNFOCUSED_ACTIVE_LABEL_FILL_MIX = 18
 const BLACK: Rgba = [0, 0, 0, 1]
 const WHITE: Rgba = [255, 255, 255, 1]
-const UNFOCUSED_ACTIVE_TAB_TOKEN = '--tab-unfocused-active-foreground'
+const UNFOCUSED_ACTIVE_TAB_CSS_VAR = '--tab-unfocused-active-foreground'
 
 /** The mix the theme contrast check derives the active pill at; a theme's own colors passed there. */
 function checkedMix(base: 'light' | 'dark'): number {
@@ -121,11 +121,11 @@ export function tabContrastTokens(
       : painted(mix(strip.bar, strip.page, DARK_UNFOCUSED_STRIP_CARD_MIX))
     : null
   const overrides: Record<string, string> = { [TAB_CONTRAST_MIX_TOKEN]: `${percent}%` }
-  if (!tokens[UNFOCUSED_ACTIVE_TAB_TOKEN] && strip && activeFill && unfocusedStrip) {
+  if (!tokens[UNFOCUSED_ACTIVE_TAB_CSS_VAR] && strip && activeFill && unfocusedStrip) {
     const unfocusedActiveFill = painted(
       mix(activeFill, unfocusedStrip, UNFOCUSED_ACTIVE_PILL_MIX[base])
     )
-    overrides[UNFOCUSED_ACTIVE_TAB_TOKEN] = unfocusedActiveLabel(
+    overrides[UNFOCUSED_ACTIVE_TAB_CSS_VAR] = unfocusedActiveLabel(
       activeInk ?? strip.foreground,
       unfocusedActiveFill
     )

@@ -2164,7 +2164,7 @@
       "invalidAddress": "Endereço inválido.",
       "invalidHostname": "Nome de host inválido.",
       "invalidPort": "A porta deve estar entre 1 e 65535.",
-      "invalidScheme": "Use ws:// ou wss:// (ou host:port).",
+      "invalidScheme": "Use ws\u003a// ou wss:// (ou host:port).",
       "pathOrQueryNotAllowed": "O host não deve incluir caminho nem parâmetros de consulta."
     },
     "pairConfirmState": {

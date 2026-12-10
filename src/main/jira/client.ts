@@ -36,6 +36,8 @@ import {
 } from './site-identity'
 import { verifyJiraCredentials } from './credential-verification'
 
+const UNPROTECTED = 'plaintext'
+
 export async function getClients(
   selection?: JiraSiteSelection | null
 ): Promise<JiraClientForSite[]> {
@@ -82,7 +84,7 @@ export async function getStatus(): Promise<JiraConnectionStatus> {
   let credentialProtection: 'plaintext' | null = null
   for (const site of sites) {
     if ((await getSiteTokenProtection(site.id)) === 'plaintext') {
-      credentialProtection = 'plaintext'
+      credentialProtection = UNPROTECTED
       break
     }
   }

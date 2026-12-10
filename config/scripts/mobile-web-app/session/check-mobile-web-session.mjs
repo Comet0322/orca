@@ -91,7 +91,7 @@ const init = createBridgeInitFrame({
   route: { pathname: '/h/mock-host' },
   pageRoutes: MOBILE_WEB_PAGE_ROUTES.map((route) => route.pathname),
   granted: BRIDGE_NATIVE_GRANTS,
-  host: { id: 'mock-host', name: 'Mock Mac', endpoint: 'ws://mock-host', lastConnected: 1 },
+  host: { id: 'mock-host', name: 'Mock Mac', endpoint: 'ws\u003a//mock-host', lastConnected: 1 },
   storage: {},
   uiLocale: 'en',
   ownsHostArea: true

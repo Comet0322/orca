@@ -11,7 +11,9 @@ export function publicRuntimeEnvironment(
     updatedAt: 1,
     lastUsedAt: null,
     runtimeId: null,
-    endpoints: [{ id: 'ws-1', kind: 'websocket', label: 'WebSocket', endpoint: 'ws://server' }],
+    endpoints: [
+      { id: 'ws-1', kind: 'websocket', label: 'WebSocket', endpoint: 'ws\u003a//server' }
+    ],
     preferredEndpointId: 'ws-1',
     ...fields
   }

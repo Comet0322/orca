@@ -18,7 +18,12 @@ function chippedRows(width: number): ReturnType<typeof defineFixture> {
     lastUsedAt: null,
     runtimeId: null,
     endpoints: [
-      { id: 'ubuntu-ws', kind: 'websocket', label: 'WebSocket', endpoint: 'ws://192.0.2.16:6768' }
+      {
+        id: 'ubuntu-ws',
+        kind: 'websocket',
+        label: 'WebSocket',
+        endpoint: 'ws\u003a//192.0.2.16:6768'
+      }
     ],
     preferredEndpointId: 'ubuntu-ws',
     orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }

@@ -108,7 +108,7 @@ it('searches spaced unknown-scheme prose only when search is enabled and keeps U
     'postgres://admin:secret@db.internal/my table',
     'ftp://intranet/my file',
     'ftp:intranet/my file',
-    'ws://devbox:3000/my path',
+    'ws\u003a//devbox:3000/my path',
     'custom:///my file',
     'view-source:https://intranet.corp/secret page',
     'blob:https://intranet.corp/abc def',

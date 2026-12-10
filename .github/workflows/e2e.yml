@@ -198,9 +198,11 @@ jobs:
       # A build without the flag would turn every switch-on spec into a silent switch-off run.
       - name: Check layout-owner build marker
         if: inputs.layout_owner != ''
+        env:
+          BUILD_ORCAD: ${{ inputs.build_orcad }}
         run: |
           test -f out/main/ORCA_LAYOUT_OWNER_MAIN
-          if [ "${{ inputs.build_orcad }}" = 'true' ]; then test -f out/orcad/ORCA_LAYOUT_OWNER_MAIN; fi
+          if [ "$BUILD_ORCAD" = 'true' ]; then test -f out/orcad/ORCA_LAYOUT_OWNER_MAIN; fi
 
       - name: Check shared native runtime action
         id: native-runtime-action
