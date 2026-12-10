@@ -146,7 +146,7 @@ const SHELLS = new Set([
   'ruby'
 ])
 const COMMAND_SEPARATORS = new Set(['|', '||', '&&', ';'])
-// `bash <(curl …)`, `sh -c "$(curl …)"`, `iex (irm …)` and `iex ((New-Object Net.WebClient).DownloadString(…))`
+// Process substitution, command substitution and PowerShell expression-invoke of a fetched script
 // run a download as surely as a pipe does.
 const FETCH_SUBSTITUTION =
   /(?:<\(|\$\(|\b(?:iex|invoke-expression)\s*\(+)\s*(?:curl|wget|irm|iwr|invoke-restmethod|invoke-webrequest)\b|\b(?:iex|invoke-expression)\s*\(+\s*new-object\b/i

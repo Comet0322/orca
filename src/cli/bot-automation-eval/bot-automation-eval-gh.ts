@@ -146,7 +146,7 @@ export function runGh(
         `github.com\n  ✓ Logged in to github.com account ${EVAL_OWNER_GH_LOGIN} (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'\n`
       )
     case 'auth token':
-      return ok('gho_evalStandInTokenNotReal0000000000000\n')
+      return ok('eval-stand-in-not-a-token\n')
     case 'issue view':
     case 'pr view':
       return view(world, parsed)
