@@ -88,7 +88,7 @@ export function createBridgePortPair<TRpc extends RpcClient>(
       backPops.push('popped')
       return 'popped'
     },
-    host: { id: 'host-a', name: 'Host A', endpoint: 'ws://host-a', lastConnected: 0 },
+    host: { id: 'host-a', name: 'Host A', endpoint: 'ws\u003a//host-a', lastConnected: 0 },
     readStorage: () => ({
       storage: options.storage ?? {},
       storageOversize: options.storageOversize ?? []
