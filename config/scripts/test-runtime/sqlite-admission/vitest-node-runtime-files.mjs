@@ -7,7 +7,6 @@ const NODE_RUNTIME_INCLUDE = [
   // The parse cache persists through node:sqlite.
   'src/main/ai-vault/parse-cache/session-parse-cache-persistence.test.ts',
   // The relay's backpressure rides on Node's fetch; Bun's fetch reads a body ahead of its reader.
-  'src/main/bots/tool-relay/bot-tool-relay.test.ts',
   // Electron main's undici Request ties its signal to the caller's by WeakRef; Bun's reuses it.
   'src/main/bots/tool-relay/bot-tool-relay-upstream.test.ts',
   // The stand-in Relay cell pauses its sockets' TCP reads as the real cell does, which needs Node's net.
@@ -29,7 +28,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/agent-launch/preflight/agent-cli-version-probe.test.ts',
   // Exercises the packaged Node transport and a blocked Node fs stream close.
   'src/main/managed-server/install/orcad-local-host-transport.test.ts',
-  'src/main/managed-server/install/orcad-local-install.test.ts',
   'src/main/managed-server/install/orcad-local-install-reservation.test.ts',
   'src/cli/**/*.test.ts',
   'src/main/persistence/**/*.test.ts',
@@ -56,7 +54,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/shared/workspace-session/workspace-session-salvage.test.ts',
   'src/main/native-chat/paste-files/native-chat-paste-files.test.ts',
   'src/main/native-chat/agent-session-journal/**/*.test.ts',
-  'src/main/runtime/rpc/methods/structured-sessions/attachments/structured-agent-session-visual.test.ts',
   // Bun on macOS fails its read-only directory case with ENOTEMPTY; Node passes it.
   ...(process.platform === 'darwin'
     ? ['config/scripts/worktree-storage/reclaim-worktree-generated-files.test.mjs']

@@ -3,7 +3,7 @@
 # Migration debt: this list may only shrink; new callers use the package public API.
 src/cli/runtime/commands/cli-lifecycle-handlers.ts
 src/cli/accounts/interactive-login-interruption.ts
-src/cli/runtime/launch.ts
+src/cli/runtime/detached-app-spawn.ts
 src/main/agent-hooks/installation/locking/managed-hook-owner-identity.ts
 src/main/ai-vault/scan-service/session-scanner-service-spawn.ts
 src/main/window/desktop-integration/app-icon.ts

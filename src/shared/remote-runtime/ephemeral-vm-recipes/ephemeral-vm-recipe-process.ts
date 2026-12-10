@@ -59,8 +59,8 @@ export async function runRecipeCommand(args: {
   return new Promise((resolve, reject) => {
     let child: ChildProcessWithoutNullStreams
     try {
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: spawn without a stdio option always pipes stdin/stdout/stderr.
       const invocation = shellCommandInvocation(args.command)
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: spawn without a stdio option always pipes stdin/stdout/stderr.
       child = spawnCommand(invocation.file, invocation.args, {
         cwd: args.repoPath,
         detached: process.platform !== 'win32',
