@@ -629,12 +629,32 @@ static int read_row(pid_t pid, struct proc_row *row) {
     int pgid;
     long threads;
     unsigned long long start;
-    if (fields == NULL ||
-            sscanf(fields + 1,
-                " %c %d %d %*d %*d %*d %*u %*u %*u %*u %*u %*u %*u %*d %*d %*d %*d %ld %*d %llu",
-                &state, &ppid, &pgid, &threads, &start) != 5) {
+    if (fields == NULL) {
         return -1;
     }
+    const char *cursor = fields + 1;
+    while (*cursor == ' ') {
+        cursor++;
+    }
+    state = *cursor;
+    if (state == '\0') {
+        return -1;
+    }
+    cursor++;
+    // The numbers after the state: ppid, pgrp, ..., num_threads (17th), itrealvalue, starttime.
+    long long value[19];
+    for (int i = 0; i < 19; i++) {
+        char *end;
+        value[i] = strtoll(cursor, &end, 10);
+        if (end == cursor) {
+            return -1;
+        }
+        cursor = end;
+    }
+    ppid = (int)value[0];
+    pgid = (int)value[1];
+    threads = (long)value[16];
+    start = (unsigned long long)value[18];
     row->pid = pid;
     row->ppid = ppid;
     row->pgid = pgid;
