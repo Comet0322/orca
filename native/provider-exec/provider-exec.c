@@ -827,10 +827,12 @@ static struct proc_row *read_tree_table(pid_t reaper, size_t *count, int *no_lis
     table_has_hidden_row = 0;
     char path[64];
     snprintf(path, sizeof path, "/proc/%ld/task/%ld/children", (long)reaper, (long)reaper);
-    if (access(path, R_OK) != 0) {
+    int probe = open(path, O_RDONLY | O_CLOEXEC);
+    if (probe < 0) {
         *no_lists = errno == ENOENT;
         return NULL;
     }
+    close(probe);
     pid_t *pids = NULL;
     size_t n = 0;
     size_t capacity = 0;
