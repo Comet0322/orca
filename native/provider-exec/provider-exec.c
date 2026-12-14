@@ -796,6 +796,33 @@ static int append_pid(pid_t **pids, size_t *n, size_t *capacity, long pid) {
     return 0;
 }
 
+// A whole /proc children list ("12 34 ", no NUL), or NULL if the read failed. Caller frees.
+static char *read_children_list(FILE *children) {
+    char *list = NULL;
+    size_t size = 0;
+    ssize_t length = getdelim(&list, &size, '\0', children);
+    if (ferror(children) || (length < 0 && !feof(children))) {
+        free(list);
+        return NULL;
+    }
+    if (length < 0) {
+        free(list);
+        return calloc(1, 1);
+    }
+    return list;
+}
+
+// 0 at the end of the list, or at anything that isn't a number.
+static int next_listed_pid(const char **cursor, long *pid) {
+    char *end;
+    *pid = strtol(*cursor, &end, 10);
+    if (end == *cursor) {
+        return 0;
+    }
+    *cursor = end;
+    return 1;
+}
+
 // Appends the children of each of pid's threads. 0 read (or pid gone), 1 a list was hidden,
 // -1 failed.
 static int append_children(pid_t pid, pid_t **pids, size_t *n, size_t *capacity) {
@@ -822,16 +849,20 @@ static int append_children(pid_t pid, pid_t **pids, size_t *n, size_t *capacity)
             }
             continue;
         }
+        char *list = read_children_list(children);
+        fclose(children);
+        if (list == NULL) {
+            result = -1;
+            continue;
+        }
+        const char *cursor = list;
         long child;
-        while (result >= 0 && fscanf(children, "%ld", &child) == 1) {
+        while (result >= 0 && next_listed_pid(&cursor, &child)) {
             if (append_pid(pids, n, capacity, child) != 0) {
                 result = -1;
             }
         }
-        if (ferror(children)) {
-            result = -1;
-        }
-        fclose(children);
+        free(list);
     }
     if (result >= 0 && errno != 0) {
         result = -1;
@@ -1555,17 +1586,20 @@ static int reaper_has_only_watcher(const struct watcher *w) {
     if (children == NULL) {
         return errno == ENOENT ? -1 : 0;
     }
+    char *list = read_children_list(children);
+    fclose(children);
+    if (list == NULL) {
+        return 0;
+    }
+    const char *cursor = list;
     long child;
     int only_watcher = 1;
-    while (fscanf(children, "%ld", &child) == 1) {
+    while (next_listed_pid(&cursor, &child)) {
         if (child != (long)getpid()) {
             only_watcher = 0;
         }
     }
-    if (ferror(children)) {
-        only_watcher = 0;
-    }
-    fclose(children);
+    free(list);
     return only_watcher;
 }
 #endif

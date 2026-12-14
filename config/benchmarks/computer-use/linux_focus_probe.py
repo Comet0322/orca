@@ -124,13 +124,13 @@ def main():
                         raise AssertionError("native and accessibility focus disagree")
                 elif not row["candidate_after"]["selected_active"]:
                     raise AssertionError("singleton restoration did not focus the selected window")
-                row["passed"] = True
+                row["ok"] = True
             except Exception as error:
                 row["error"] = repr(error)
             finally:
                 trial.close()
                 bench.write_json(args.out / "results.json", evidence)
-    return 0 if all(row.get("passed") for row in evidence["trials"]) else 1
+    return 0 if all(row.get("ok") for row in evidence["trials"]) else 1
 
 
 if __name__ == "__main__":
