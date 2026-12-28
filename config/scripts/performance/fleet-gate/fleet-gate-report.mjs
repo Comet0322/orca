@@ -1,6 +1,8 @@
 // Turns per-run probe snapshots into the OLD vs NEW rate table and its verdict.
 
 // A metric regresses only when every NEW run is worse than every OLD run by more than rel × OLD + abs.
+const TYPING_ECHO_METRIC = 'typingEchoP99Ms'
+
 export const METRICS = [
   { key: 'outPerSec', label: 'M→R msg/s', rel: 0.25, abs: 2 },
   { key: 'inPerSec', label: 'R→M msg/s', rel: 0.25, abs: 2 },
@@ -17,7 +19,7 @@ export const METRICS = [
   // Idle-window gate: combined main and backend idle CPU must stay within base +0.5%.
   { key: 'mainBackendCpuPct', label: 'main+backend CPU %', rel: 0, abs: 0.5, scenarios: ['idle'] },
   {
-    key: 'typingEchoP99Ms',
+    key: TYPING_ECHO_METRIC,
     label: 'typing echo p99 ms',
     rel: 0.5,
     abs: 10,

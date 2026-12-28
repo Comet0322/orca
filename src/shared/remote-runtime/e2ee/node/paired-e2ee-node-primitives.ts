@@ -79,7 +79,9 @@ export function openNodeAes256Gcm(
   aad: Uint8Array
 ): Uint8Array | null {
   try {
-    const decipher = createDecipheriv('aes-256-gcm', key, iv)
+    const decipher = createDecipheriv('aes-256-gcm', key, iv, {
+      authTagLength: AES_GCM_TAG_LENGTH
+    })
     decipher.setAAD(aad)
     decipher.setAuthTag(frame.subarray(AES_GCM_IV_LENGTH, AES_GCM_IV_LENGTH + AES_GCM_TAG_LENGTH))
     const plaintext = decipher.update(frame.subarray(AES_GCM_IV_LENGTH + AES_GCM_TAG_LENGTH))
@@ -110,5 +112,5 @@ export const NODE_PAIRED_E2EE_PRIMITIVES: PairedE2EEPrimitives = {
   openLegacyBinary: decryptBytes,
   sealAes256Gcm: sealNodeAes256Gcm,
   openAes256Gcm: openNodeAes256Gcm,
-  deriveV2KeySchedule: deriveMobileE2EEV2KeySchedule
+  deriveV2Schedule: deriveMobileE2EEV2KeySchedule
 }

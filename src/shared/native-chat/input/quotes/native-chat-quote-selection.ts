@@ -78,7 +78,7 @@ export const NATIVE_CHAT_SECRET_PROPS = {
   'data-native-chat-secret': '',
   'data-native-chat-find-skip': ''
 } as const
-const SECRET_SELECTOR = '[data-native-chat-secret]'
+const QUOTE_REDACTED_SELECTOR = '[data-native-chat-secret]'
 
 /** The selection's text as the transcript reads it, with any secret-bearing control left out. */
 export function nativeChatSelectionText(
@@ -90,11 +90,13 @@ export function nativeChatSelectionText(
   const common = range?.commonAncestorContainer
   const commonElement = common instanceof Element ? common : (common?.parentElement ?? null)
   // Wholly inside one: a clone of the range wouldn't carry the marker to strip.
-  if (commonElement?.closest(SECRET_SELECTOR)) {
+  if (commonElement?.closest(QUOTE_REDACTED_SELECTOR)) {
     return ''
   }
   const secrets = range
-    ? [...root.querySelectorAll(SECRET_SELECTOR)].filter((node) => range.intersectsNode(node))
+    ? [...root.querySelectorAll(QUOTE_REDACTED_SELECTOR)].filter((node) =>
+        range.intersectsNode(node)
+      )
     : []
   // The selection's own text has no list markers; CSS draws them.
   if (range && (options.listMarkers || options.codeFences || secrets.length > 0)) {

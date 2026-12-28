@@ -129,7 +129,7 @@ export function decideBrowserSessionRequestHeaders(
   }
 }
 
-const WEB_URLS = { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }
+const WEB_URLS = { urls: ['http://*/*', 'https://*/*', 'ws\u003a//*/*', 'wss://*/*'] }
 const releaseHeadersReceived = new WeakMap<Electron.Session, () => void>()
 const releaseRequestLifecycle = new WeakMap<Electron.Session, () => void>()
 

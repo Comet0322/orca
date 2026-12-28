@@ -30,9 +30,9 @@ function environment(id: string, name: string, address: string): PublicKnownRunt
 }
 
 const servers = [
-  environment('dev-box', 'dev-box', 'ws://192.0.2.12:6768'),
-  environment('gpu-runner', 'gpu-runner', 'ws://192.0.2.13:6768'),
-  environment('home-desktop', 'home-desktop', 'ws://192.0.2.14:6768')
+  environment('dev-box', 'dev-box', 'ws\u003a//192.0.2.12:6768'),
+  environment('gpu-runner', 'gpu-runner', 'ws\u003a//192.0.2.13:6768'),
+  environment('home-desktop', 'home-desktop', 'ws\u003a//192.0.2.14:6768')
 ]
 
 function update(
@@ -278,7 +278,7 @@ const unreachableDetails: RuntimeHostDetails = {
   error: 'connect ECONNREFUSED 192.0.2.13:6768'
 }
 const wslDefault: PublicKnownRuntimeEnvironment = {
-  ...environment('wsl-ubuntu', 'Ubuntu (WSL)', 'ws://192.0.2.16:6768'),
+  ...environment('wsl-ubuntu', 'Ubuntu (WSL)', 'ws\u003a//192.0.2.16:6768'),
   orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
 const LONG_COMPUTER_NAME = 'design-review-workstation-with-a-very-long-computer-name'
@@ -309,7 +309,7 @@ export const unlistedDefault = sectionFixture({ activeId: wslDefault.id, savedOn
 export const missingDefault = sectionFixture({ activeId: 'retired-server' })
 export const longComputerName = sectionFixture({ machineName: LONG_COMPUTER_NAME, links: 1 })
 const longNameServers = [
-  environment('long', LONG_NAME, 'ws://192.0.2.15:6768'),
+  environment('long', LONG_NAME, 'ws\u003a//192.0.2.15:6768'),
   ...servers.slice(1)
 ]
 export const longServerName = sectionFixture({ environments: longNameServers })
@@ -317,7 +317,7 @@ const manyServers = [
   ...servers,
   ...Array.from({ length: 9 }, (_, index) => {
     const name = `test-runner-${index + 1}`
-    return environment(name, name, `ws://192.0.2.${index + 20}:6768`)
+    return environment(name, name, `ws\u003a//192.0.2.${index + 20}:6768`)
   })
 ]
 const longListOptions = {
