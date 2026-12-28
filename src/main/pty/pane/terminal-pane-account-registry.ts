@@ -323,12 +323,3 @@ export async function checkpointTerminalPaneAccounts(): Promise<void> {
   await run
   await flushTerminalPaneAccounts()
 }
-
-export function resetTerminalPaneAccountRegistryForTests(): void {
-  cached = null
-  loggedChanges = 0
-  warmInFlight = null
-  flushInFlight = null
-  pending.clear()
-  uncertain.clear()
-}

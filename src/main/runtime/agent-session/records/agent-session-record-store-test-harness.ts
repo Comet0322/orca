@@ -4,8 +4,7 @@ import { afterAll } from 'vitest'
 /** Centralize store fixtures in the worker-owned journal DB; closeTestAgentSessionRecordStores owns their cleanup. */
 
 import { resolve } from 'node:path'
-import { withTestAgentSessionDatabase } from './agent-session-record-store-persistence.test-fixture'
-import { JOURNAL_DOMAIN_SCHEMA_VERSION } from '../../../native-chat/agent-session-journal/database/journal-domain-migrations'
+
 import { JournalSqlDatabase } from '../../../native-chat/agent-session-journal/database/journal-sql-database'
 import {
   journalSqlReaderPath,
@@ -111,14 +110,4 @@ export async function openTestAgentSessionRecordStore(
     deletedChats: await readDeletedChats(journalDatabase),
     teammateHomeBots: options.teammateHomeBots ?? (() => [])
   })
-}
-
-/** Seed a newer-build database that this host can read but never write. */
-export async function seedTestAgentSessionStoreFromNewerBuild(
-  stateDirectory: string
-): Promise<void> {
-  await closeTestAgentSessionRecordStores()
-  await withTestAgentSessionDatabase(stateDirectory, (db) =>
-    db.pragma(`user_version = ${JOURNAL_DOMAIN_SCHEMA_VERSION + 1}`)
-  )
 }

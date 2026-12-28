@@ -1,4 +1,3 @@
-import type { GlobalSettings } from '#shared/settings/global-settings-types'
 import type { AutomaticSwitchTerminalPane } from '../../../providers/accounts/automatic-switch-adapter'
 import type { AgentStatusIpcPayload } from '#shared/agent-status/contracts/agent-status-ipc-payload'
 import { AutomaticPaneMover } from '../../session-lifecycle/projection/automatic-pane-move'
@@ -55,27 +54,6 @@ export const restartCases = [
   ['account changed during spawn', 'failed']
 ] as const
 
-export type PaneRestartOptions = {
-  provider: 'claude' | 'codex' | 'antigravity'
-  order?: readonly string[]
-  host?: string | null
-  paneCount?: number
-  accounts?: readonly string[]
-  models?: readonly string[]
-  resets?: readonly number[]
-  noReset?: boolean
-  room?: boolean
-  spent?: readonly string[]
-  extraCd?: Record<string, number>
-  launchEnv?: NodeJS.ProcessEnv
-  resumes?: boolean
-  cannotFollow?: boolean
-  onSelect?: () => Promise<void> | void
-  onSwitchStart?: () => Promise<void> | void
-  onMoveCheck?: () => Promise<void> | void
-  delivery?: ReturnType<typeof delayedDelivery>
-}
-
 export function delayedDelivery() {
   return { started: Promise.withResolvers<void>(), accepted: Promise.withResolvers<boolean>() }
 }
@@ -109,14 +87,3 @@ export function paneRestartMover(
     }
   })
 }
-
-export const activePatch = (p: 'claude' | 'codex', id: string): Partial<GlobalSettings> =>
-  p === 'claude'
-    ? {
-        activeClaudeManagedAccountId: id,
-        activeClaudeManagedAccountIdsByRuntime: { host: id, wsl: {} }
-      }
-    : {
-        activeCodexManagedAccountId: id,
-        activeCodexManagedAccountIdsByRuntime: { host: id, wsl: {} }
-      }

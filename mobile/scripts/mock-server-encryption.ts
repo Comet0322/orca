@@ -1,11 +1,5 @@
 import nacl from 'tweetnacl'
 
-export type E2EEState = {
-  sharedKey: Uint8Array
-  deviceToken: string | null
-  authenticated: boolean
-}
-
 export function deriveSharedKey(ourSecret: Uint8Array, peerPublic: Uint8Array): Uint8Array {
   return nacl.box.before(peerPublic, ourSecret)
 }

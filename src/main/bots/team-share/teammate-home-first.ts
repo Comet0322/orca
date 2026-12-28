@@ -16,17 +16,6 @@ const inFlight = new Set<Promise<void>>()
 /** How long a tab call waits for the open; past it the call answers unpublished while the open continues. */
 export const TEAMMATE_HOME_FIRST_WAIT_MS = 3000
 
-/** Resolves once every in-flight first-Home open (on `runtime`, or globally when omitted) has settled. */
-export async function teammateHomeFirstSettled(runtime?: OrcaRuntimeService): Promise<void> {
-  while (true) {
-    const pending = runtime ? [...(opening.get(runtime)?.values() ?? [])] : [...inFlight]
-    if (pending.length === 0) {
-      return
-    }
-    await Promise.allSettled(pending)
-  }
-}
-
 /** Resolves once the teammate's own list has held a tab, opening their Home into it if it never has.
  *  Never rejects: a Home that fails or is slow to open leaves the list unpublished for this call. */
 export function teammateHomeFirst(

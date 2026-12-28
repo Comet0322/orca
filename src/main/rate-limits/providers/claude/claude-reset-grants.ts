@@ -10,10 +10,7 @@ import { probeRecentClaudeCliVersion } from '../../../claude/cli-capabilities/cl
 import { resolveClaudeCommandAsync } from '../../../codex-cli/command'
 import { createOAuthUsageError } from './claude-oauth-usage-error'
 import { requestClaudeOAuthEndpoint, type ClaudeUsageAccount } from './claude-oauth-usage-request'
-import {
-  clearClaudeUsageAdmissionForTests,
-  type ClaudeDispatchHooks
-} from './claude-usage-admission'
+import type { ClaudeDispatchHooks } from './claude-usage-admission'
 import * as H from './claude-usage-holds'
 
 export { isClaudeResetGrantEligible } from './claude-usage-holds'
@@ -99,9 +96,6 @@ export async function resolveClaudeResetGrantUserAgent(
   return version ? claudeResetGrantUserAgent(version) : null
 }
 
-export function clearClaudeResetGrantBackoffForTests(): void {
-  clearClaudeUsageAdmissionForTests()
-}
 function parseLimitList(raw: unknown): ClaudeResetLimitType[] {
   if (!Array.isArray(raw)) {
     return []

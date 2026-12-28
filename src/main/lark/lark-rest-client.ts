@@ -15,7 +15,6 @@ import { decodeListedLarkMessage, type LarkListedMessage } from './lark-ws-event
 
 export type { LarkListedMessage } from './lark-ws-events'
 
-export { LarkApiError } from './lark-http-transport'
 export type { LarkApiErrorRecord } from './lark-http-transport'
 
 export type LarkBotInfo = { openId: string; appName: string; activateStatus: number }

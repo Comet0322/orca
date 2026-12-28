@@ -6,7 +6,7 @@ import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmat
 import { publishBots } from '@/lib/bot-catalog-snapshot'
 import { refreshBotGitHub } from '@/lib/bot-github-state'
 import { refreshBotLinear } from '@/lib/bot-linear-state'
-import { emitBotsChangedWindowEvent } from '@/lib/bots-changed-window-event'
+
 import { resetComposioClientForTest } from '../composio/composio-client'
 import { resetBotToolSignInsForTest } from '../tools/bot-tools-client'
 import { retryBotToolCheck } from '@/lib/bots/settings/bot-tools-revision'
@@ -433,4 +433,3 @@ export const Panel = ({ bot, width }: { bot: Bot; width?: number }): React.JSX.E
 )
 
 export const settle = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-export const botsChanged = () => emitBotsChangedWindowEvent('local')

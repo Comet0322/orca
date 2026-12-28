@@ -113,7 +113,7 @@
 2 src/main/bots/team-share/work-person.ts
 5 src/main/bots/tool-oauth/bot-tool-credential-source.ts # +1: endRefusedBotToolSignIn, once per sign-in the app refuses right after a refresh
 1 src/main/bots/tool-oauth/bot-tool-oauth-revoke.ts
-4 src/main/bots/tool-oauth/bot-tool-oauth-sign-in.ts
+3 src/main/bots/tool-oauth/bot-tool-oauth-sign-in.ts
 14 src/main/bots/tool-oauth/bot-tool-oauth-tokens.ts # +2: loseGrant, the existing lost-grant commit shared with the refused-fresh-token path (failure only)
 3 src/main/bots/tool-oauth/bot-tool-owned-sign-in.ts # +1 botOwnTool now reads the credential store in its own file; it always did, through botToolSignInState
 3 src/main/bots/tool-oauth/bot-tool-sign-in-attempts.ts

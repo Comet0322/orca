@@ -3,7 +3,7 @@ import { generateKeyPairSync, sign } from 'node:crypto'
 import nacl from 'tweetnacl'
 
 export const phone = nacl.box.keyPair()
-export const thief = nacl.box.keyPair()
+
 export const b64 = (bytes: Uint8Array): string => Buffer.from(bytes).toString('base64')
 
 export const AUTH = 'https://login.example.test'
@@ -12,7 +12,7 @@ const signingKey = (kid: string) => ({
   ...generateKeyPairSync('ec', { namedCurve: 'P-256' })
 })
 export const firstKey = signingKey('key-1')
-export const secondKey = signingKey('key-2')
+
 type Auth = {
   online: boolean
   published: (typeof firstKey)[]
@@ -28,26 +28,6 @@ const fresh = (): Auth => ({
   beforeAnswer: null
 })
 export const auth = fresh()
-export const resetAuth = (): void => void Object.assign(auth, fresh())
-
-export const authFetch: typeof globalThis.fetch = async (input) => {
-  auth.fetches.push(String(input))
-  auth.beforeAnswer?.()
-  if (!auth.online) {
-    throw new TypeError('fetch failed')
-  }
-  return Response.json(
-    {
-      keys: auth.published.map(({ kid, publicKey }) => ({
-        ...publicKey.export({ format: 'jwk' }),
-        kid,
-        use: 'sig',
-        alg: 'ES256'
-      }))
-    },
-    { headers: { date: new Date(Date.now() + auth.ahead).toUTCString() } }
-  )
-}
 
 const part = (value: unknown): string => Buffer.from(JSON.stringify(value)).toString('base64url')
 /** A pass as the sign-in service signs it, on that service's clock. */

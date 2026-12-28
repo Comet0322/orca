@@ -27,7 +27,6 @@ import type {
 
 export type { LarkPendingPrompt, LarkRoutedMessage, LarkRouterDeps } from './lark-router-types'
 export { larkConversationExternalId } from './lark-message-text'
-export { DEFAULT_PAIRING_CODE_TTL_MS } from './lark-pairing-codes'
 
 const mentionsApp = (app: LarkAppCredential, event: LarkInboundMessageEvent): boolean =>
   Boolean(app.botOpenId && event.mentions.some((m) => m.openId === app.botOpenId))

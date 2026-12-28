@@ -11,12 +11,7 @@ import {
   acpStructuredLaunchPart,
   type AcpStructuredLaunchPartDeps
 } from '../../../acp/launch/acp-structured-launch-resolution'
-import { CLAUDE_STRUCTURED_AGENT } from '../../../claude/structured/claude-structured-agent-definition'
-import type { ClaudeEnvDeps } from '../../../claude/structured/launch/claude-structured-child-env'
-import {
-  claudeStructuredLaunchPart,
-  type ClaudeStructuredLaunchPartDeps
-} from '../../../claude/structured/launch/claude-structured-launch-resolution'
+
 import { CODEX_STRUCTURED_AGENT } from '../../../codex/structured/launch/codex-structured-agent-definition'
 import {
   codexStructuredLaunchPart,
@@ -36,8 +31,6 @@ import {
   type StructuredAgentLaunchPartResolver,
   type StructuredAgentLaunchSources
 } from './structured-agent-launch-composition'
-
-export const TEST_SPAWN_TOKEN = 'test-spawn-token'
 
 export type LaunchTestSources = {
   store: Pick<AgentSessionRecordStore, 'getRecord' | 'pinLaunchDirectory'> &
@@ -178,24 +171,4 @@ export function createPiRpcLaunchResolver(
   )
   return (identity: AgentSessionJournalIdentity, spawnToken: string | null = null) =>
     resolve({ identity, spawnToken })
-}
-
-/** Seal Claude with TEST_SPAWN_TOKEN unless overridden; resolveEnv overlays resolveInheritedEnv, which defaults to process.env. */
-export function createClaudeStructuredLaunchResolver(
-  deps: Omit<LaunchTestSources, 'resolveEnvironment' | 'resolveLaunchEnv'> &
-    Pick<ClaudeEnvDeps, 'resolveInheritedEnv'> & {
-      resolveEnv?: () => Record<string, string> | undefined
-    } & ClaudeStructuredLaunchPartDeps
-) {
-  const { resolveEnv, resolveInheritedEnv } = deps
-  return withTestSpawnToken(
-    CLAUDE_STRUCTURED_AGENT,
-    launchSources({
-      ...deps,
-      resolveEnvironment: resolveInheritedEnv ?? (async () => process.env),
-      ...(resolveEnv ? { resolveLaunchEnv: () => resolveEnv() ?? {} } : {})
-    }),
-    claudeStructuredLaunchPart(deps),
-    TEST_SPAWN_TOKEN
-  )
 }

@@ -20,14 +20,6 @@ import type { MobileDeviceKeyAuthSession } from './mobile-device-key-auth-contra
 const bearerFallbackHosts = new Set<string>()
 onHostDeviceKeyMutated((hostId) => bearerFallbackHosts.delete(hostId))
 
-export function clearMobileDeviceKeyBearerFallback(hostId?: string): void {
-  if (hostId === undefined) {
-    bearerFallbackHosts.clear()
-  } else {
-    bearerFallbackHosts.delete(hostId)
-  }
-}
-
 export function prepareMobileDeviceKeyAuthSession(args: {
   hostId?: string
   allowDeviceKey: boolean

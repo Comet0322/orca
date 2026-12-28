@@ -7,7 +7,6 @@ const NODE_RUNTIME_INCLUDE = [
   // The parse cache persists through node:sqlite.
   'src/main/ai-vault/parse-cache/session-parse-cache-persistence.test.ts',
   // The relay's backpressure rides on Node's fetch; Bun's fetch reads a body ahead of its reader.
-  'src/main/bots/tool-relay/bot-tool-relay.test.ts',
   // Electron main's undici Request ties its signal to the caller's by WeakRef; Bun's reuses it.
   'src/main/bots/tool-relay/bot-tool-relay-upstream.test.ts',
   // Its Windows held-file case needs Node's no-sharing open, which Bun ignores.
@@ -22,13 +21,11 @@ const NODE_RUNTIME_INCLUDE = [
   // Stubs Node's tcp_wrap binding to fail a dial at once; Bun has no process.binding('tcp_wrap').
   'src/main/host/pinned-address-fetch.test.ts',
   // Node ws honors options.agent (matching Electron main and orcad); Bun's built-in ws ignores agent.
-  'src/shared/network/websocket/env-proxy-websocket-agent.test.ts',
   // Node https.request honors custom Agent.createConnection and tls.setDefaultCACertificates (matching orcad); Bun's does not.
   'src/main/network/node-env-proxy-fetch.test.ts',
   'src/main/network/node-env-proxy-fetch.performance.test.ts',
   // Exercises the packaged Node transport and a blocked Node fs stream close.
   'src/main/managed-server/install/orcad-local-host-transport.test.ts',
-  'src/main/managed-server/install/orcad-local-install.test.ts',
   'src/cli/**/*.test.ts',
   'src/main/persistence/**/*.test.ts',
   'src/main/persistence*.test.ts',
@@ -54,7 +51,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/shared/workspace-session/workspace-session-salvage.test.ts',
   'src/main/native-chat/paste-files/native-chat-paste-files.test.ts',
   'src/main/native-chat/agent-session-journal/**/*.test.ts',
-  'src/main/runtime/rpc/methods/structured-sessions/attachments/structured-agent-session-visual.test.ts',
   // Bun on macOS fails its read-only directory case with ENOTEMPTY; Node passes it.
   ...(process.platform === 'darwin'
     ? ['config/scripts/worktree-storage/reclaim-worktree-generated-files.test.mjs']

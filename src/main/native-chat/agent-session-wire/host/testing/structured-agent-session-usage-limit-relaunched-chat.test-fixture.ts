@@ -1,11 +1,8 @@
 import { expect, onTestFinished } from 'vitest'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { agentJournalSubmissionKey } from '#shared/agent-session/journal/agent-session-journal-item-key'
-import {
-  AGENT_JOURNAL_THREAD_SCOPE,
-  type AgentJournalMessageItem
-} from '#shared/agent-session/journal/agent-session-journal-types'
+
+import type { AgentJournalMessageItem } from '#shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionQueuedMessage } from '#shared/agent-session/requests/agent-session-queued-message-wire'
 import { projectQueuedMessageCards } from '#shared/agent-session/view/structured-agent-session-queued-cards'
 import type { ProviderRateLimits } from '#shared/agent-usage/rate-limits/rate-limit-types'
@@ -13,7 +10,6 @@ import { usageLimitAccountSources } from '../../../../runtime/agent-session/inst
 import {
   HOST_TEST_NOW as NOW,
   HOST_TEST_SESSION as SESSION,
-  HOST_TEST_THREAD as THREAD,
   hostTestAttachParams,
   hostTestMessage,
   hostTestOperationId
@@ -163,32 +159,6 @@ export async function relaunchedChat(
 }
 
 export type Relaunched = Awaited<ReturnType<typeof relaunchedChat>>
-
-/** Accepts automatic continue's submission `id`, then completes its turn at `at`. */
-export async function completeContinue(
-  {
-    current,
-    journal,
-    fence
-  }: Pick<Awaited<ReturnType<typeof relaunchedChat>>, 'current' | 'journal' | 'fence'>,
-  id: string,
-  at: number
-) {
-  await current.settleAccepted(id, 'continued')
-  await journal.appendItem(
-    { provider: 'codex', threadId: THREAD, turnId: 'completed-continue', ordinal: 0 },
-    {
-      kind: 'turn',
-      turnId: 'completed-continue',
-      userItemId: agentJournalSubmissionKey(id),
-      state: 'completed',
-      outcome: 'success',
-      startedAt: at,
-      completedAt: at
-    },
-    { fence: fence(), turnScope: AGENT_JOURNAL_THREAD_SCOPE }
-  )
-}
 
 /** The queue the host publishes and the cards both clients draw from it. */
 export async function publishedQueue(

@@ -40,9 +40,6 @@ bot-picture-ops.ts subscribeBotPictureEvents
 bot-pr-watch-triggers.ts buildBotPrWatchTriggers
 bot-pr-watch-triggers.ts parseBotPrWatchTriggerId
 bot-pr-watch-triggers.ts watchedExplicitPrSubject
-bot-recipient.test-fixture.ts askedBy
-bot-recipient.test-fixture.ts dispatchWorker
-bot-recipient.test-fixture.ts serveLiveChats
 bot-share-chats.ts callerBotHome
 branch-conflict-ref-probes.ts listRemoteNamesViaExec
 bridge-page-route-grants.ts BridgePageRouteGrants
@@ -137,7 +134,6 @@ orchestration-worker-start-mode.ts downgradeWorkerStartModeForHost
 pane-agent-identity-adapter.ts PaneReplacementProof
 pane-agent-identity-adapter.ts buildPaneAgentIdentityEvidenceWire
 parked-terminal-tab-candidates.ts indexUniqueTerminalTabsById
-pilot-mount-adapters.ts pilotMountAdapters
 popup-identity-electron-probe.ts createPopupIdentityProbeRoot
 popup-identity-electron-probe.ts launchPopupIdentityProbe
 posix-hook-curl-config.ts PosixFormHookPostOptions

@@ -334,16 +334,3 @@ function makeAttempt(
   }
   return attempt
 }
-
-/**
- * A new tool's sign-in, signed out; its tokens come from `beginBotToolSignIn`. Queues behind the
- * folder's transactions, so never call it inside one: add a tool with its sign-in through
- * `changeBotToolServers(..., new Map([[id, { url, signIn: true }]]))` instead.
- */
-export function createBotToolSignIn(key: BotToolOAuthKey, url: string): Promise<void> {
-  return inTransaction(key, () => {
-    commitBotToolOAuth(key.folder, key.credentialId, (current) =>
-      current ? undefined : { url, grant: 0, record: { resource: url } }
-    )
-  })
-}

@@ -3,15 +3,12 @@
 import type { AgentType } from '../../../../shared/agent-status/contracts/agent-status-types'
 import type { LayoutClientVisibility } from '../../../../shared/workspace-layout/client-views/workspace-layout-client-visibility'
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
-import { recordLayoutFallback } from '../../../../shared/workspace-layout/layout-fallback-counters'
-import { applyLayoutCommand } from '../../../../shared/workspace-layout/workspace-layout-commands'
-import { loadWorkspaceLayoutWithoutReport } from '../../../../shared/workspace-layout/persistence/workspace-layout-load'
-import { nameBasedLoadContext } from '../../../../shared/workspace-layout/persistence/workspace-layout-minted-ids'
+
 import type { CommandOf } from '../../../../shared/workspace-layout/workspace-layout-command-types'
 import type { WorkspaceLayout } from '../../../../shared/workspace-layout/workspace-layout-model'
-import { saveWorkspaceLayout } from '../../../../shared/workspace-layout/persistence/workspace-layout-save'
+
 import type { WorkspaceSessionState } from '../../../../shared/workspace-session/workspace-session-state-types'
-import { randomUUID } from 'node:crypto'
+
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { structuredAgentSessionTabId } from '../../../../shared/agent-session/view/structured-agent-session-projection'
 import { isReopenedChatTabId } from '../../../../shared/agent-session/view/structured-agent-session-host-tab-id'
@@ -142,56 +139,6 @@ export function loadChatTabLayout(
 ) {
   const loaded = readSavedPartitionLayout(hostId, session, cacheOwner)
   return { loaded, activeGroupId: loaded.desktopView.activeGroupIdByWorktree?.[worktreeId] }
-}
-
-export function withChatTabChanges(
-  hostId: WorkspaceSessionPartitionId,
-  session: WorkspaceSessionState,
-  worktreeId: string,
-  changes: readonly ChatTabChange[]
-): WorkspaceSessionState | null {
-  const cached = loadChatTabLayout(hostId, session, worktreeId)
-  if (
-    !changes.some(
-      (change) =>
-        chatTabLayoutCommand(
-          cached.loaded.layout.workspaces[worktreeId],
-          cached.activeGroupId,
-          worktreeId,
-          change
-        ) !== null
-    )
-  ) {
-    return null
-  }
-  recordLayoutFallback('chat_tab_changes.whole_partition_load')
-  const loaded = loadWorkspaceLayoutWithoutReport(hostId, session, nameBasedLoadContext())
-  const activeGroupId = loaded.desktopView.activeGroupIdByWorktree?.[worktreeId]
-  let layout = loaded.layout
-  for (const change of changes) {
-    for (let step = 0; step < 2; step++) {
-      const command = chatTabLayoutCommand(
-        layout.workspaces[worktreeId],
-        activeGroupId,
-        worktreeId,
-        change
-      )
-      const applied = command
-        ? applyLayoutCommand(layout, command, {
-            mintId: randomUUID,
-            mintLeafId: randomUUID,
-            now: Date.now
-          })
-        : null
-      if (applied?.ok) {
-        layout = applied.model
-      }
-      if (!applied?.ok || !('open' in change) || command?.type !== 'closeTabs') {
-        break
-      }
-    }
-  }
-  return layout === loaded.layout ? null : saveWorkspaceLayout({ ...loaded, layout })
 }
 
 export function chatTabId(sessionId: string): string {

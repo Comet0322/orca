@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, unlinkSync } from 'node:fs'
+import { mkdtempSync, rmSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterEach, vi } from 'vitest'
@@ -29,9 +29,6 @@ import { readJournalSqlDatabase } from '../chat-reads/journal-sql-database-read'
 import type { JournalConversionStorage } from '../conversion/journal-conversion-storage'
 
 export const cleanup: (() => void)[] = []
-
-export const companions = (filename: string) =>
-  [filename, `${filename}-wal`, `${filename}-shm`].filter((name) => existsSync(name))
 
 /** A message an older Orca left waiting in the original's queue. */
 export function queue(filename: string, sessionId: string, text: string) {

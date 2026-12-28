@@ -144,10 +144,3 @@ export async function fetchGitHubPublicApiJson(
   }
   return payload
 }
-
-/** @internal — test-only */
-export function _resetGitHubReleaseFetchCache(): void {
-  releaseJsonByUrl.clear()
-  rejectedEnvToken = null
-  authHooks = null
-}

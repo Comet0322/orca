@@ -206,10 +206,7 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/shared/__tests__/process-host/windows-command-line.win32.test.ts',
   'src/shared/__tests__/process-host/windows-cmd-shim-resolution.test.ts',
   'src/shared/__tests__/process-host/windows-tree-kill-late-taskkill.win32.test.ts',
-  'src/main/codex/hooks/installation/windows-hook-command.test.ts',
   'src/main/agent-hooks/installation/commands/windows-guarded-cmd-hook-command.test.ts',
-  'src/main/agent-hooks/installation/testing/windows-batch-hook-launchers.test.ts',
-  'src/main/claude/hooks/claude-hook-plugin-guard.test.ts',
   'src/main/windows/windows-process-tree-command-line-patch.test.ts',
   'src/main/windows/windows-native-registry.test.ts',
   'src/main/windows-dpapi/current-user-unprotect.win32.test.ts',
@@ -220,7 +217,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/orca-profiles/profile-index-store.test.ts',
   'src/shared/secure-storage/secure-path-windows-acl.win32.test.ts',
   'src/main/runtime/terminal/input/windows-antigravity-prompt-file.win32.test.ts',
-  'src/main/runtime/rpc/server/pairing/unreadable-secret-store-preservation.win32.test.ts',
   'src/main/browser/network/tunnels/remote-browser-socks-client-owner.test.ts',
   'src/shared/agent-launch/startup/setup-agent-sequencing.windows.test.ts',
   'src/shared/shell/launch/agents/claude-shell-function.windows.test.ts',
@@ -239,7 +235,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/agent-hooks/installation/testing/installer-contract.test.ts',
   'src/main/cli/launchers/workspace-choice-argv-boundary.test.ts',
   'src/main/daemon/executable-host/windows/testing/daemon-host-relocation.test.ts',
-  'src/main/grok/windows-grok-hook-script.test.ts',
   'src/shared/shell/launch/powershell-native-argument.windows.test.ts'
 ]
 

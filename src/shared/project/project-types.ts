@@ -10,10 +10,8 @@ import type { ProjectConfig, ProjectMember } from './project-config-types'
 import type { ProjectCloudTarget } from './cloud/project-cloud-target-types'
 
 export type {
-  ProjectAgentDefaults,
   ProjectAwsSecretsManagerConnector,
   ProjectConfig,
-  ProjectMcpServerEntry,
   ProjectMember,
   ProjectOnePasswordConnector,
   ProjectSecretConnectorsConfig,
