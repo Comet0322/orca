@@ -2,6 +2,8 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { RuntimeHostAccessForm } from './RuntimeHostAccessForm'
 import type { RuntimeHostAccessFailure } from './RuntimeHostAccessFailureAlert'
 
+const SAMPLE_PAIRING_VALUE = 'sample-device'
+
 function toBase64Url(payload: Record<string, unknown>): string {
   return btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
@@ -11,7 +13,7 @@ const SAMPLE_KEY = btoa('0123456789abcdef0123456789abcdef')
 const VALID_SAMPLE_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
   endpoint: 'ws\u003a//192.168.1.25:41000/runtime',
-  deviceToken: 'sample-token',
+  deviceToken: SAMPLE_PAIRING_VALUE,
   publicKeyB64: SAMPLE_KEY,
   scope: 'runtime'
 })}`
@@ -19,7 +21,7 @@ const VALID_SAMPLE_LINK = `orca://pair?code=${toBase64Url({
 const EXPIRED_MOBILE_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
   endpoint: 'ws\u003a//192.168.1.25:41000/runtime',
-  deviceToken: 'sample-token',
+  deviceToken: SAMPLE_PAIRING_VALUE,
   publicKeyB64: SAMPLE_KEY,
   scope: 'mobile',
   relay: {
@@ -64,7 +66,7 @@ export const expiredMobileLink = formFixture(EXPIRED_MOBILE_LINK)
 const LONG_ENDPOINT_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
   endpoint: 'wss://orcaruntimemachinewithaverylongsinglelabelhostname1234567890:41000/runtime',
-  deviceToken: 'fixture-token',
+  deviceToken: SAMPLE_PAIRING_VALUE,
   publicKeyB64: SAMPLE_KEY,
   scope: 'runtime'
 })}`
