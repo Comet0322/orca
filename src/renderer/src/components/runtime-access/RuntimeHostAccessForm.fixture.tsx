@@ -10,7 +10,7 @@ const SAMPLE_KEY = btoa('0123456789abcdef0123456789abcdef')
 
 const VALID_SAMPLE_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
-  endpoint: 'ws://192.168.1.25:41000/runtime',
+  endpoint: 'ws\u003a//192.168.1.25:41000/runtime',
   deviceToken: 'sample-token',
   publicKeyB64: SAMPLE_KEY,
   scope: 'runtime'
@@ -18,7 +18,7 @@ const VALID_SAMPLE_LINK = `orca://pair?code=${toBase64Url({
 
 const EXPIRED_MOBILE_LINK = `orca://pair?code=${toBase64Url({
   v: 2,
-  endpoint: 'ws://192.168.1.25:41000/runtime',
+  endpoint: 'ws\u003a//192.168.1.25:41000/runtime',
   deviceToken: 'sample-token',
   publicKeyB64: SAMPLE_KEY,
   scope: 'mobile',

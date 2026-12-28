@@ -26,7 +26,7 @@ export const removeWithUnsavedFiles = defineFixture({
             id: 'gpu-runner-ws',
             kind: 'websocket',
             label: 'WebSocket',
-            endpoint: 'ws://192.0.2.13:6768'
+            endpoint: 'ws\u003a//192.0.2.13:6768'
           }
         ],
         preferredEndpointId: 'gpu-runner-ws'

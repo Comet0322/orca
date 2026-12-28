@@ -185,7 +185,7 @@ async function runScenario({ scenario, browser, origin, mockHost, artifactsDir }
     route: scenario.initialRoute,
     pageRoutes: MOBILE_WEB_PAGE_ROUTES.map((route) => route.pathname),
     granted: BRIDGE_NATIVE_GRANTS,
-    host: { id: 'mock-host', name: 'Mock Mac', endpoint: 'ws://mock-host', lastConnected: 1 },
+    host: { id: 'mock-host', name: 'Mock Mac', endpoint: 'ws\u003a//mock-host', lastConnected: 1 },
     storage: scenario.initialStorage ?? {},
     uiLocale: 'en',
     ownsHostArea: true

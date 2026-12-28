@@ -21,16 +21,16 @@ const SAFE_ORCA_MANAGED_WINDOWS_ARGV_PATH =
 const CURSOR_PROMPT_FALLBACK = '{"continue":true}'
 const CURSOR_PROMPT_WRAPPER_SUFFIX = '\\cursor-before-submit-prompt-hook.cmd'
 const PANE_CHECK_SOURCE = `if not defined ORCA_PANE_KEY if not defined ${ORCA_SCRUB_SAFE_PANE_ENV}`
-const PATH_TOKEN = '([^\\s;&|<>\\r\\n"\'()^%!]+)'
-const ARGV_PATH_TOKEN = "'([^'\"%&|^()<>!;,=\\r\\n]+)'"
-const FALLBACK_TOKEN = '(\\{\\}|\\{"continue":true\\})'
+const PATH_PATTERN = '([^\\s;&|<>\\r\\n"\'()^%!]+)'
+const ARGV_PATH_PATTERN = "'([^'\"%&|^()<>!;,=\\r\\n]+)'"
+const FALLBACK_PATTERN = '(\\{\\}|\\{"continue":true\\})'
 const EXE_PREFIX = '([^\\s;&|<>\\r\\n"\']+)\\s+\\/d\\s+\\/v:off\\s+\\/c\\s+'
 const SN_EXE = '([^\\s;&|<>\\r\\n"\']+)\\s+\\/d\\/v:off\\/c\\s+'
 const ARGV_EXE = "'([^\\s;&|<>\\r\\n\"']+)'\\s+\\/d\\s+\\/v:off\\s+\\/c\\s+"
 
 const buildPanePattern = (p: string, q: string, a: string, g: string, o: string, path: string) =>
   new RegExp(
-    `^${p}${q}\\(${PANE_CHECK_SOURCE} (?:exit 0|\\(echo ${FALLBACK_TOKEN}${a} exit 0\\))\\) ${a} if exist ${path} \\(call ${path}(?:\\s+([A-Za-z0-9_.-]+))? 2${g}nul ${o} exit /b 0\\)(?: else \\(echo ${FALLBACK_TOKEN}\\))?${q}$`,
+    `^${p}${q}\\(${PANE_CHECK_SOURCE} (?:exit 0|\\(echo ${FALLBACK_PATTERN}${a} exit 0\\))\\) ${a} if exist ${path} \\(call ${path}(?:\\s+([A-Za-z0-9_.-]+))? 2${g}nul ${o} exit /b 0\\)(?: else \\(echo ${FALLBACK_PATTERN}\\))?${q}$`,
     'i'
   )
 
@@ -49,11 +49,11 @@ export type ParsedWindowsGuardedCmd = {
 }
 
 const PANE_GUARDED_PATTERNS: readonly [WindowsGuardedCmdQuoting, RegExp][] = [
-  ['unquoted', buildPanePattern(EXE_PREFIX, '', '\\^&', '\\^>', '\\^\\|\\^\\|', PATH_TOKEN)],
-  ['quoted', buildPanePattern(EXE_PREFIX, '"', '&', '>', '\\|\\|', PATH_TOKEN)],
-  ['shell-neutral', buildPanePattern(SN_EXE, '"', '&', '>', '\\|\\|', PATH_TOKEN)],
-  ['argv', buildPanePattern(ARGV_EXE, '', '&', '>', '\\|\\|', ARGV_PATH_TOKEN)],
-  ['cmd-inline', buildPanePattern('()', '', '&', '>', '\\|\\|', PATH_TOKEN)]
+  ['unquoted', buildPanePattern(EXE_PREFIX, '', '\\^&', '\\^>', '\\^\\|\\^\\|', PATH_PATTERN)],
+  ['quoted', buildPanePattern(EXE_PREFIX, '"', '&', '>', '\\|\\|', PATH_PATTERN)],
+  ['shell-neutral', buildPanePattern(SN_EXE, '"', '&', '>', '\\|\\|', PATH_PATTERN)],
+  ['argv', buildPanePattern(ARGV_EXE, '', '&', '>', '\\|\\|', ARGV_PATH_PATTERN)],
+  ['cmd-inline', buildPanePattern('()', '', '&', '>', '\\|\\|', PATH_PATTERN)]
 ]
 
 const ENCODED_POWERSHELL_PAYLOAD = /-EncodedCommand\s+([A-Za-z0-9+/=]+)"?$/i

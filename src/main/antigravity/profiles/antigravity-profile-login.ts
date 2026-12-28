@@ -17,6 +17,8 @@ import { probeAgyIsolationCapability } from './agy-isolation-capability'
 import * as paths from './antigravity-profile-paths'
 import { seedAntigravityProfile } from './antigravity-profile-setup'
 
+const AGY_FILE_STORE_FLAG = 'AGY_CLI_FORCE_FILE_TOKEN_STORAGE'
+
 type Identity = Pick<AntigravityAccountSummary, 'id' | 'displayName' | 'email' | 'subject'>
 export type { Account as ManagedAntigravityAccount }
 type Account = Identity & { profileDir: string; needsReauth: boolean; updatedAt?: number }
@@ -94,7 +96,7 @@ export function runProfileLogin(
       if (wasUnified && !capability.supportsUnified) {
         throw new Error('Update agy to sign in again.')
       }
-      env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE = '1'
+      env[AGY_FILE_STORE_FLAG] = '1'
       env.AGY_CLI_DISABLE_AUTO_UPDATE = 'true'
       env.GEMINI_HOME = dir
       if (!capability.supportsUnified || wasUnified === false) {

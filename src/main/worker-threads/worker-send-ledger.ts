@@ -22,7 +22,7 @@ import type { WorkerThreadRole } from './worker-thread-roles'
  */
 const LEDGER_KEY = 'orca.worker-send-ledger.v1'
 const LARGE_SEND_LOG_KEY = 'orca.worker-large-send-log.v1'
-const UTILITY_HOST_LOADED_TOKEN_KEY = 'orca.utility-worker-host-loaded.v1'
+const UTILITY_HOST_LOADED_MARKER = 'orca.utility-worker-host-loaded.v1'
 const SLOTS = 48
 const SLOT_BYTES = 192
 const TEXT_BYTES = 40
@@ -85,7 +85,7 @@ export function setWorkerLargeSendLog(path: string): void {
 /** Bun AOT utility host: mark the loaded sentinel so direct-spawned workers signal after init. */
 export function setUtilityWorkerHostLoadedToken(token: string): void {
   if (isMainThread) {
-    setEnvironmentData(UTILITY_HOST_LOADED_TOKEN_KEY, token)
+    setEnvironmentData(UTILITY_HOST_LOADED_MARKER, token)
   }
 }
 
@@ -94,7 +94,7 @@ export function signalHostedUtilityWorkerLoaded(): void {
   if (isMainThread || !parentPort) {
     return
   }
-  const token = getEnvironmentData(UTILITY_HOST_LOADED_TOKEN_KEY)
+  const token = getEnvironmentData(UTILITY_HOST_LOADED_MARKER)
   if (typeof token === 'string' && token.length > 0) {
     parentPort.postMessage(token)
   }

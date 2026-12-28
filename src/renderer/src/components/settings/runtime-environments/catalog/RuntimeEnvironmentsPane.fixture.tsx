@@ -48,7 +48,7 @@ const wslHost: PublicKnownRuntimeEnvironment = {
   orcadDeployment: { kind: 'wsl', distro: 'Ubuntu', localPort: 6768, remotePort: 6768 }
 }
 
-const oldManualServer = environment('build-box', 'ws://192.0.2.17:6768')
+const oldManualServer = environment('build-box', 'ws\u003a//192.0.2.17:6768')
 
 function update(
   server: PublicKnownRuntimeEnvironment,

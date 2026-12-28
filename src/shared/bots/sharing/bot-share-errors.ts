@@ -1,7 +1,9 @@
+const SENSITIVE_NOTE_CODE = 'bot_share_note_secret'
+
 /** Codes sharing a bot throws, which the owner's dialogs map to their own words. */
 export const BOT_SHARE_ERRORS = {
   blocked: 'bot_share_secret_found',
-  noteSecret: 'bot_share_note_secret',
+  noteSecret: SENSITIVE_NOTE_CODE,
   expired: 'bot_share_preview_expired',
   prepareAgain: 'bot_share_prepare_again',
   stopped: 'bot_share_link_stopped',

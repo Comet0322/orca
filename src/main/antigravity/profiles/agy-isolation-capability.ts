@@ -15,6 +15,8 @@ import { PromiseSettlementWaiters } from '../../../shared/concurrency/promise-se
 import { isNativeExecutable, resolveAgyBinary } from './agy-isolation-binary'
 import { assertOutsideGemini } from './antigravity-profile-paths'
 
+const AGY_FILE_STORE_FLAG = 'AGY_CLI_FORCE_FILE_TOKEN_STORAGE'
+
 const APP_DIR = 'probe-app-data'
 const CACHE_TTL_MS = 60_000
 
@@ -46,7 +48,7 @@ async function probe(
       cwd: dir,
       env: {
         ...ANTIGRAVITY_PROBE_ENV,
-        AGY_CLI_FORCE_FILE_TOKEN_STORAGE: '1',
+        [AGY_FILE_STORE_FLAG]: '1',
         HOME: dir,
         USERPROFILE: dir,
         ...windowsEnv

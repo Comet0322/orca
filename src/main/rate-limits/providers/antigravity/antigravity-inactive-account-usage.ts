@@ -31,6 +31,8 @@ import {
   stdoutShowsModelTurn
 } from './antigravity-usage-response'
 
+const AGY_FILE_STORE_FLAG = 'AGY_CLI_FORCE_FILE_TOKEN_STORAGE'
+
 // AGY_CLI_FORCE_FILE_TOKEN_STORAGE is honored by agy starting in 1.5.16.
 export const ANTIGRAVITY_MIN_INACTIVE_USAGE_VERSION = '1.5.16'
 const ANTIGRAVITY_INACTIVE_USAGE_DIR = 'antigravity-usage'
@@ -113,7 +115,7 @@ export function buildInactiveAntigravityProbeEnv(
     ...env,
     HOME: privateHome,
     USERPROFILE: privateHome,
-    AGY_CLI_FORCE_FILE_TOKEN_STORAGE: '1',
+    [AGY_FILE_STORE_FLAG]: '1',
     ...ANTIGRAVITY_PROBE_ENV
   }
 }

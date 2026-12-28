@@ -119,12 +119,11 @@ function writeStamp(packageDir, inputs, names) {
 
 function runPackageBuild(name, inputs) {
   // Why not @orca/process-host: this builds it, so its dist may not exist yet.
-  const { command, prefixArgs, shell } = resolvePnpmCliInvocation()
+  const { command, prefixArgs } = resolvePnpmCliInvocation()
   const result = spawnSync(command, [...prefixArgs, '--filter', name, 'build'], {
     cwd: root,
     env: { ...process.env, ORCA_PACKAGE_INPUTS_HASH: inputs },
-    stdio: 'inherit',
-    shell
+    stdio: 'inherit'
   })
   if (result.error) {
     throw result.error

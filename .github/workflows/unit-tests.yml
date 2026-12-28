@@ -169,6 +169,7 @@ jobs:
           ORCA_BALANCE_UNIT_SHARDS: '1'
           ORCA_BACKGROUND_LAUNCH: '1'
           ORCA_UNIT_PHASE_REPORT: ${{ inputs.phase_diagnostics && 'ci-shards/unit-phases.json' || '' }}
+          REUSE_MODULE_CACHE: ${{ inputs.module_cache == 'job' || inputs.module_cache == 'shared' }}
           SHARD_INDEX: ${{ matrix.shard.index }}
           SHARD_COUNT: ${{ matrix.shard.count }}
           MAX_WORKERS_ARG: ${{ (runner.arch == 'ARM64' || inputs.runner == 'ubuntu-24.04') && '--maxWorkers=4' || '' }}
@@ -176,7 +177,7 @@ jobs:
           ORCA_SHARD_SOURCE_SHA="$(git rev-parse HEAD)"
           export ORCA_SHARD_SOURCE_SHA
           # A miss or failed verification still gets fresh job-local reuse.
-          if [ "${{ inputs.module_cache == 'job' || inputs.module_cache == 'shared' }}" = true ]; then
+          if [ "$REUSE_MODULE_CACHE" = true ]; then
             ORCA_UNIT_MODULE_CACHE_PATH="${VERIFIED_TRANSFORMS:-$(mktemp -d "$RUNNER_TEMP/orca-vitest.XXXXXXXX")}"
             export ORCA_UNIT_MODULE_CACHE_PATH
           fi

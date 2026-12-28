@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { BackendTerminalPreview } from './backend-terminal-preview'
 import { installBackendWindowsGitEnvironment } from './backend-catalog-ipc-registration'
 import type { BackendDocumentOperation } from './backend-document-peers'
@@ -58,6 +59,9 @@ import { configureBackendWslHostsGate, createBackendWslStartup } from './backend
 import { setDesktopCoreWslStartup } from '../orcad/profile-state/orcad-profile-state-startup'
 import { startSkillTransactionRecovery } from '../skills/transaction-state/lazy-skill-transaction-startup-recovery'
 import { prepareBackendFirstRunEducation } from '../startup/profile-startup/onboarding-settlement'
+
+// In-process callers need a non-empty caller credential; random per launch.
+const BACKEND_IPC_AUTH = randomUUID()
 
 export type DesktopBackendRuntimeHost = {
   terminal: ReturnType<typeof createBackendTerminalIpcHost>['direct']
@@ -235,7 +239,7 @@ export async function startDesktopBackendRuntimeHost(args: {
         return dispatcher.dispatch(
           {
             id: 'desktop-ipc',
-            authToken: 'desktop-ipc',
+            authToken: BACKEND_IPC_AUTH,
             orchestrationContractVersion:
               rpc.orchestration?.contractVersion ?? ORCHESTRATION_CONTRACT_VERSION,
             orchestrationRequestId: rpc.orchestration?.requestId,
@@ -256,7 +260,7 @@ export async function startDesktopBackendRuntimeHost(args: {
         await dispatcher.dispatchStreamingObjects(
           {
             id: rpc.subscriptionId,
-            authToken: 'desktop-ipc',
+            authToken: BACKEND_IPC_AUTH,
             method: rpc.method,
             params: rpc.params
           },

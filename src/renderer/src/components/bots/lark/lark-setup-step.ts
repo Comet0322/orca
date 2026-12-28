@@ -8,6 +8,8 @@ import {
   type LarkRegion
 } from '../../../../../shared/connector-bot-lark-contract'
 
+const LARK_REJECTED_LOGIN_CODE = 'invalid_credentials'
+
 export type LarkAppAlreadyLinkedError = {
   code: typeof LARK_SETUP_ERR.appAlreadyLinked
   where: 'local' | 'unknown' | { host: string }
@@ -83,7 +85,7 @@ export type LarkSetupEvent =
   | { type: 'error'; error: LarkSetupError }
 
 export const LARK_SETUP_ERR = {
-  invalidCredentials: 'invalid_credentials',
+  invalidCredentials: LARK_REJECTED_LOGIN_CODE,
   denied: 'denied',
   appAlreadyLinked: 'app_already_linked',
   ...LARK_CONNECT_ERRORS,

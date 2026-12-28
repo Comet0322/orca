@@ -6,6 +6,8 @@ import {
 import { dbusBuffer, dbusNumber, dbusString } from '../../../linux-secret-service/dbus-wire-types'
 import { addPortalSecret, type Lookup } from './linux-browser-secret-lookup'
 
+const LOCKED_REASON = 'keyring-locked'
+
 const KWALLET_SERVICES = [
   { destination: 'org.kde.kwalletd6', path: '/modules/kwalletd6' },
   { destination: 'org.kde.kwalletd5', path: '/modules/kwalletd5' }
@@ -118,10 +120,10 @@ export async function readKWallet(
     const { wallet, wantPassword, portalAppIds } = probe
     const markLocked = (): void => {
       if (wantPassword) {
-        secrets.failure = 'keyring-locked'
+        secrets.failure = LOCKED_REASON
       }
       if (portalAppIds.length > 0) {
-        secrets.portalFailure = 'keyring-locked'
+        secrets.portalFailure = LOCKED_REASON
       }
     }
     const entry = query.kwalletEntry

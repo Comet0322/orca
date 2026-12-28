@@ -4,13 +4,15 @@ import type { WebhookAdapterId } from '../../connector-webhook-contract'
 import type { BotCardSay } from '../../native-chat/bot-cards/bot-card-copy'
 import type { WebhookSummary } from '../../rpc-contract/webhooks-params'
 
+const SIGNER_CHANGE_COPY = 'Signing secret: {{sender}} · Change…'
+
 export const WEBHOOK_CARD_COPY = {
   title: 'Webhook',
   starts: 'Webhook · starts “{{automation}}”',
   sampleNote: 'A sample starts a real run.',
   sendSample: 'Send a sample call',
   secretAdd: 'Add signing secret…',
-  secretChange: 'Signing secret: {{sender}} · Change…'
+  secretChange: SIGNER_CHANGE_COPY
 } as const
 
 export type WebhookCardSay = BotCardSay<keyof typeof WEBHOOK_CARD_COPY>

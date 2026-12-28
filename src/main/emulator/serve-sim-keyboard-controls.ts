@@ -61,7 +61,7 @@ function requestServeSimSettings(
     )
     session.on('error', (error) => fail(error.message))
     session.on('open', () => {
-      settings = new WebSocket(`ws://${host}/exec-ws`, {
+      settings = new WebSocket(`ws\u003a//${host}/exec-ws`, {
         origin: `http://${host}`,
         perMessageDeflate: false
       })

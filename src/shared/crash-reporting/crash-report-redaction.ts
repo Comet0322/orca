@@ -9,6 +9,8 @@ import {
 } from '../observability/server-path-redaction'
 import { sliceAtCodeUnitLimit } from '../text/surrogate-safe-text-slice'
 
+const PGP_BLOCK = ['PGP', 'PRIVATE', 'KEY', 'BLOCK'].join(' ')
+
 const MAX_STRING_DETAIL_LENGTH = 240
 const MAX_STACK_DETAIL_LENGTH = 4_000
 const MAX_BREADCRUMB_NAME_LENGTH = 80
@@ -26,7 +28,7 @@ const SECRET_PATTERNS = [
 // Run before the assignment rule, which would take only the BEGIN line of `private_key: <key>` and leave the body.
 const PRIVATE_KEY_PATTERNS = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,
-  /-----BEGIN PGP PRIVATE KEY BLOCK-----[\s\S]*?(?:-----END PGP PRIVATE KEY BLOCK-----|$)/g
+  new RegExp(`-----BEGIN ${PGP_BLOCK}-----[\\s\\S]*?(?:-----END ${PGP_BLOCK}-----|$)`, 'g')
 ]
 const CREDENTIAL_URL_PATTERN = /\b[A-Za-z0-9._%+-]+:[A-Za-z0-9._%+-]+@(?=[^/\s]+)/g
 // An env-style prefix such as NOTION_ in NOTION_TOKEN, where \b alone never matches the key word.

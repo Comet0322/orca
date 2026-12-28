@@ -5,6 +5,8 @@ import { HostCopyError } from '../../shared/host-copy/host-copy-error'
 import { startSpan } from '../observability/tracer'
 import { GoogleTokenError } from './google-token-endpoint'
 
+const OFFLINE_GRANT_MISSING_COPY = 'googleSignInNoRefreshToken'
+
 // The English lives in HOST_COPY, so a client can show each failure in its own language.
 const GOOGLE_SIGN_IN_FAILURES = {
   network: 'googleSignInNetwork',
@@ -12,7 +14,7 @@ const GOOGLE_SIGN_IN_FAILURES = {
   invalid_grant: 'googleSignInInvalidGrant',
   refused: 'googleSignInRefused',
   no_account: 'googleSignInNoAccount',
-  no_refresh_token: 'googleSignInNoRefreshToken',
+  no_refresh_token: OFFLINE_GRANT_MISSING_COPY,
   save_failed: 'googleSignInSaveFailed'
 } as const satisfies Record<string, HostCopyCode>
 

@@ -20,7 +20,7 @@ export function cachedWorktreeHostId(worktree: CachedWorktreeHost): ExecutionHos
     : (parseExecutionHostId(worktree.hostId)?.id ?? null)
 }
 
-const NO_TWIN_LISTINGS_ROUTE_TOKEN = 'no-twin-listings'
+const NO_TWIN_LISTINGS_ROUTE_MARK = 'no-twin-listings'
 const EMPTY_TWIN_REPOS: ReadonlySet<string> = new Set()
 const EMPTY_TWIN_HOSTS: ReadonlyMap<string, string> = new Map()
 /** Cap incremental route-invalidation/diff sets so bulk catalog churn falls back to one whole rebuild. */
@@ -50,13 +50,13 @@ export function diffTwinRouteListingTokens(
     return EMPTY_TWIN_REPOS
   }
   const prevMap =
-    previous === NO_TWIN_LISTINGS_ROUTE_TOKEN
+    previous === NO_TWIN_LISTINGS_ROUTE_MARK
       ? EMPTY_TWIN_HOSTS
       : isTwinRouteListingToken(previous)
         ? previous.hostsByWorktreeId
         : null
   const nextMap =
-    next === NO_TWIN_LISTINGS_ROUTE_TOKEN
+    next === NO_TWIN_LISTINGS_ROUTE_MARK
       ? EMPTY_TWIN_HOSTS
       : isTwinRouteListingToken(next)
         ? next.hostsByWorktreeId
@@ -179,7 +179,7 @@ export function twinRepoRouteListingToken(
   cachedWorktrees: readonly CachedWorktreeHost[] | null | undefined
 ): unknown {
   if (!cachedWorktrees || cachedWorktrees.length === 0) {
-    return NO_TWIN_LISTINGS_ROUTE_TOKEN
+    return NO_TWIN_LISTINGS_ROUTE_MARK
   }
   if (!store) {
     return cachedWorktrees
@@ -190,7 +190,7 @@ export function twinRepoRouteListingToken(
   }
   const { twins, twinKey } = twinState
   if (twins.size === 0) {
-    return NO_TWIN_LISTINGS_ROUTE_TOKEN
+    return NO_TWIN_LISTINGS_ROUTE_MARK
   }
   const cached = twinListingTokenCache.get(cachedWorktrees)
   if (cached && cached.twinKey === twinKey) {
@@ -213,8 +213,8 @@ export function twinRepoRouteListingToken(
     hosts.add(hostId)
   }
   if (hostsByWorktreeId.size === 0) {
-    twinListingTokenCache.set(cachedWorktrees, { twinKey, token: NO_TWIN_LISTINGS_ROUTE_TOKEN })
-    return NO_TWIN_LISTINGS_ROUTE_TOKEN
+    twinListingTokenCache.set(cachedWorktrees, { twinKey, token: NO_TWIN_LISTINGS_ROUTE_MARK })
+    return NO_TWIN_LISTINGS_ROUTE_MARK
   }
   const serializedHosts = new Map<string, string>()
   const entries = [...hostsByWorktreeId.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))

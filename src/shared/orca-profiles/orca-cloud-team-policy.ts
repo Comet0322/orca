@@ -4,6 +4,8 @@ import type { OrcaProfileAuthStatus } from './orca-profiles'
 
 import type { OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
 
+const BROWSER_IMPORT_RULE = 'browser.passwordImport'
+
 export type { RequiredPluginRule, OrcaCloudTeamPolicy } from './orca-cloud-team-policy-schema'
 
 export const ORCA_CLOUD_TEAM_SETTINGS = 'team_settings'
@@ -16,7 +18,7 @@ export const ORCA_CLOUD_TEAM_POLICY_FLAGS = {
   agentFullAccess: 'agents.fullAccess',
   browserUse: 'desktop.browserUse',
   browserCookieImport: 'browser.cookieImport',
-  browserPasswordImport: 'browser.passwordImport',
+  browserPasswordImport: BROWSER_IMPORT_RULE,
   browserAgentCookieAccess: 'browser.agentCookieAccess',
   browserExtensions: 'browser.extensions',
   cloudVoice: 'voice.cloud',

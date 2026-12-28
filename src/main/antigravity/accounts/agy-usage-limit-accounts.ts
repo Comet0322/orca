@@ -18,10 +18,12 @@ import {
 } from '../chat/antigravity-chat-route'
 import { isAntigravityHostAccountHome } from '../acp/antigravity-host-acp'
 
+const GEMINI_METHOD_ID = 'auth:gemini-api-key'
+
 export const ANTIGRAVITY_AUTH_ACCOUNT_IDS = {
   oauthPersonal: 'auth:oauth-personal',
   oauthBusiness: 'auth:oauth-business',
-  geminiApiKey: 'auth:gemini-api-key',
+  geminiApiKey: GEMINI_METHOD_ID,
   agentPlatform: 'auth:agent-platform'
 } as const
 

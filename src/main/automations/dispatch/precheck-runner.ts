@@ -5,6 +5,7 @@ import {
 } from '@orca/process-host/process-tree-termination'
 import { createPosixGroupTermination } from '@orca/process-host/posix-group-termination'
 import { createOutputSink } from '@orca/process-host/bounded-output-sink'
+import { shellCommandInvocation } from '../../../shared/shell/launch/shell-command-invocation'
 import type { ClientChannel } from 'ssh2'
 import type { AutomationPrecheck } from '../../../shared/automations/automation-definition'
 import type { AutomationPrecheckResult } from '../../../shared/automations/history/automation-run'
@@ -160,13 +161,14 @@ function spawnLocalPrecheck(
 
     const childEnv = { ...process.env, ...env }
     applyHostHookOrcaCliEnv(childEnv)
-    const child = spawn(command, {
+    const invocation = shellCommandInvocation(command)
+    const child = spawn(invocation.file, invocation.args, {
       cwd: target.cwd,
       detached: process.platform !== 'win32',
       // Nothing writes precheck input; an open stdin pipe hangs commands that read to EOF.
       stdio: ['ignore', 'pipe', 'pipe'],
       env: childEnv,
-      shell: true,
+      windowsVerbatimArguments: invocation.windowsVerbatimArguments,
       windowsHide: true
     })
 

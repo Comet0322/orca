@@ -2448,7 +2448,7 @@ export class InputHandler extends Disposable implements IInputHandler {
     let advance = 0;
 
     do {
-      accu[advance + cSpace] = params.params[pos + advance];
+      Object.assign(accu, { [advance + cSpace]: params.params[pos + advance] });
       if (params.hasSubParams(pos + advance)) {
         const subparams = params.getSubParams(pos + advance)!;
         // Orca: `48:2:r:g:b` has no color space field; `48:2::r:g` has an empty one and lacks blue.
@@ -2458,7 +2458,7 @@ export class InputHandler extends Disposable implements IInputHandler {
           if (accu[1] === 5 || (accu[1] === 2 && omitsColorSpace)) {
             cSpace = 1;
           }
-          accu[advance + i + 1 + cSpace] = subparams[i];
+          Object.assign(accu, { [advance + i + 1 + cSpace]: subparams[i] });
         } while (++i < subparams.length && i + advance + 1 + cSpace < accu.length);
         break;
       }
