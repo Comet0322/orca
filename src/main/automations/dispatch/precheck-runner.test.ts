@@ -53,8 +53,12 @@ async function startPrecheckWithOrphan(orphan: keyof typeof ROOTS = 'holds-pipes
 }> {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const spawned = new Promise<ChildProcess>((resolveSpawned) => {
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the stub only serves runLocalPrecheck's (command, options) overload.
-    vi.mocked(spawn).mockImplementationOnce(((_command: string, options: SpawnOptions) => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the stub only serves runLocalPrecheck's (file, args, options) overload.
+    vi.mocked(spawn).mockImplementationOnce(((
+      _file: string,
+      _args: string[],
+      options: SpawnOptions
+    ) => {
       const child = realSpawn(process.execPath, ['-e', ROOTS[orphan]], {
         ...options,
         shell: false
