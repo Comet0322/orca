@@ -389,7 +389,7 @@ static bool resolve_tty(const char *elem, dev_t *dev) {
       }
     }
   }
-  return access(path, F_OK) == 0 && is_char_device(path, dev);
+  return is_char_device(path, dev);
 }
 
 /* ---- Request handlers ---- */
@@ -433,7 +433,8 @@ static bool handle_read_table(
   }
   char ctype[MAX_CTYPE_LEN + 1];
   if (ctype_len == 0) {
-    strcpy(ctype, "C");
+    ctype[0] = 'C';
+    ctype[1] = '\0';
   } else {
     if (memchr(body + pos, '\0', ctype_len) != NULL) {
       return send_simple_response(st, STATUS_ERROR, req_id);
